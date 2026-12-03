@@ -22,6 +22,9 @@
 .contact{border-top:1px solid var(--line);padding:2.5rem 0 3.5rem;display:grid;gap:1rem}
 .contact a{justify-self:start;text-decoration:underline}
 @media(max-width:36rem){.metrics{grid-template-columns:1fr}.results td,.results th{padding:.65rem .3rem}}
+.workflow{margin:.2rem 0;padding-left:1.45rem;display:grid;gap:.65rem;max-width:49rem}
+.case pre{max-width:100%;overflow:auto;background:#353535;padding:1rem;margin:.75rem 0;font-size:.9rem}
+.source{font-size:.875rem;color:var(--accent)}
 </style>
 </head>
 <body>
@@ -48,8 +51,19 @@
 </dl>
 <section class="case" aria-labelledby="method">
 <h4 id="method">How I built and tested the dataset</h4>
-<p>I combined Compustat financial statements, ExecuComp executive records and BoardEx governance data in Stata. I checked for duplicate firm-years and measured cash holdings as cash and short-term investments divided by total assets.</p>
-<p>I compared five regression specifications, from a simple comparison to a model with firm and year fixed effects. The final model accounts for stable differences across firms and common changes over time. I clustered standard errors by firm.</p>
+<ol class="workflow">
+<li><strong>Compustat financials.</strong> I removed firm-years with missing identifiers or cash inputs and excluded firms with non-positive assets, financial institutions and utilities. I measured cash holdings as cash and short-term investments divided by total assets.</li>
+<li><strong>ExecuComp leadership records.</strong> I kept one CEO per firm-year, using the most recent available appointment date when several records existed. I standardised names and used BoardEx employment records to supplement missing appointment dates for the tenure calculation.</li>
+<li><strong>BoardEx governance records.</strong> I took the latest available annual board record per company-year and calculated the share of independent non-executive directors. I used the WRDS linking table to map BoardEx company IDs to Compustat firm IDs.</li>
+<li><strong>Final panel.</strong> I merged on the firm identifier (GVKEY) and fiscal year, checked for duplicate firm-years, and capped continuous financial and CEO variables at the 1st and 99th percentiles. The merged panel had 30,571 observations. The firm and year fixed-effects model used 28,940 complete observations.</li>
+</ol>
+<p>The five specifications ranged from a CEO-only regression to pooled OLS with controls and models with year, industry and year, or firm and year fixed effects. The final model used firm-clustered standard errors.</p>
+<details>
+<summary>See how I specified the interaction model in Stata</summary>
+<pre><code>reghdfe cash_w female_ceo board_c female_board $RHS, ///
+    absorb(firm_id fyear) vce(cluster firm_id)</code></pre>
+<p>In this model, <code>board_c</code> is mean-centred board independence and <code>female_board</code> is its interaction with the female CEO indicator. <code>$RHS</code> contains the firm and CEO controls.</p>
+</details>
 </section>
 <section class="case" aria-labelledby="findings">
 <h4 id="findings">What the results showed</h4>
@@ -61,11 +75,17 @@
 <tr><th scope="row">Board independence</th><td>−0.025</td><td>Statistically insignificant</td></tr>
 </tbody>
 </table>
-<p>The CEO coefficient corresponds to an estimated 0.9 percentage point higher cash-to-assets ratio. Board independence showed a negative association in simpler models, with weaker evidence once firm fixed effects were added. The interaction analysis gave no robust evidence that board independence changed the CEO association.</p>
+<p>The CEO coefficient corresponds to an estimated 0.9 percentage point higher cash-to-assets ratio. Board independence showed a negative association in simpler models, with weaker evidence once firm fixed effects were added. In the separate interaction analysis, the coefficient on female CEO × board independence was +0.067 (standard error 0.086) in the firm and year fixed-effects model. The estimate provides limited evidence that board independence changes the CEO association.</p>
 </section>
 <section class="case" aria-labelledby="checks">
 <h4 id="checks">Robustness and interpretation</h4>
-<p>I checked an alternative cash ratio, excluded 2020 and 2021, and tested one-year lags. The main estimates kept their direction and lost statistical significance across these checks. The results describe associations. An analyst assessing corporate liquidity should weigh them alongside firm-specific financial drivers.</p>
+<ul class="workflow">
+<li>Replaced cash divided by total assets with cash divided by assets net of cash.</li>
+<li>Excluded 2020 and 2021 to check sensitivity to the pandemic period.</li>
+<li>Used one-year lags for the explanatory variables to check sensitivity to timing.</li>
+</ul>
+<p>Across these checks, the female CEO estimate stayed positive and the board independence estimate stayed negative, with neither statistically significant. Female CEOs represented about 4.2% of firm-year observations, which limits precision. The study estimates associations and does not establish causation.</p>
+<p class="source">Source — MSc Finance dissertation, Sections 3.2–3.4 and 4.4–4.6, Tables 5–7.</p>
 </section>
 </article>
 </div>
