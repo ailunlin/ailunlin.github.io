@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Selected finance research and quantitative analysis by Ellen Ai-Lun Lin, MSc Finance, Alliance Manchester Business School.">
+<meta name="description" content="Corporate finance research and quantitative analysis by Ellen Ai-Lun Lin, MSc Finance, Alliance Manchester Business School.">
 <title>Ellen Lin | Finance & Analytics</title>
 <style>
 :root{color-scheme:light;--paper:#f8f7f4;--ink:#242424;--muted:#555550;--line:#d6d2c9;--accent:#c9b59b}
@@ -11,39 +11,34 @@
 </style>
 </head>
 <body>
-<header><a class="brand" href="#about">Ellen Lin</a><nav aria-label="Main"><a href="#about">About</a><a href="#work">Projects</a><a href="#contact">Contact</a></nav></header>
+<header><a class="brand" href="#about">Ellen Lin</a><nav aria-label="Main"><a href="#about">About</a><a href="#work">Research</a><a href="#contact">Contact</a></nav></header>
 <main>
 <section class="hero" id="about" aria-labelledby="name">
 <p class="eyebrow">Finance · Analytics · Strategy</p>
 <h1 id="name">Ellen Lin</h1>
 <p class="intro">Ai-Lun Lin · MSc Finance, Alliance Manchester Business School</p>
-<p class="intro">My work applies econometrics and financial modelling to questions about corporate decisions, market risk and sustainability.</p>
-<a class="cta" href="#work">Explore selected projects</a>
+<p class="intro">I pair corporate finance research with hands-on experience in retail finance operations, using Stata for empirical analysis and Excel and ERP systems for sales and payment reconciliation.</p>
+<a class="cta" href="#work">Explore the dissertation</a>
 </section>
 <section class="work" id="work" aria-labelledby="work-title">
-<h2 id="work-title">Selected projects</h2>
+<h2 id="work-title">Selected research</h2>
 <div class="grid">
 <article class="card lead">
 <p class="eyebrow">MSc dissertation · Corporate finance</p>
 <h3>Corporate Governance &amp; Cash Holdings</h3>
 <p>Examined whether CEO gender and board independence were associated with cash holdings among US listed firms.</p>
-<p class="tools">49,840 firm-year observations · 2000–2024 · Stata and WRDS</p>
-<details><summary>Research summary</summary>
-<p>Combined Compustat, ExecuComp and BoardEx data. Used panel regressions with firm and year fixed effects, clustered standard errors and robustness checks.</p>
-<p>The baseline model estimated a positive association between female CEO leadership and cash holdings. The estimate was statistically insignificant, so it provides limited evidence for using CEO gender to predict firms’ cash policy.</p>
+<p class="tools">30,571 firm-year observations in the final dataset · 2000–2024 · Stata</p>
+<details>
+<summary>Read the dissertation case study</summary>
+<h4>Research question</h4>
+<p>How do CEO gender and board independence relate to corporate liquidity? I examined both factors in the same analysis of US publicly listed firms.</p>
+<h4>Data and method</h4>
+<p>I merged Compustat, ExecuComp and BoardEx data in Stata. The final dataset contained 30,571 firm-year observations, with 28,940 used in the baseline model with firm and year fixed effects. I compared model specifications and clustered standard errors by firm in the fixed-effects model.</p>
+<h4>Findings</h4>
+<p>Female CEO leadership was positively associated with cash holdings in the baseline models. In the model with firm and year fixed effects, the association was significant at the 10% level. The estimated association with board independence was negative in simpler models and became statistically insignificant after adding firm fixed effects. The interaction analysis provided no robust evidence that board independence changed the association between CEO gender and cash holdings.</p>
+<h4>What the evidence supports</h4>
+<p>The main estimates kept their direction in robustness checks but lost statistical significance. For an analyst assessing liquidity policy, the results show how much the interpretation can depend on model choice. The study estimates associations, and causal interpretation would require a different research design.</p>
 </details>
-</article>
-<article class="card">
-<p class="eyebrow">Financial econometrics</p>
-<h3>Stock Volatility Forecasting</h3>
-<p>Used ARMA-GARCH in Stata to model stock returns and estimate how volatility changes over time.</p>
-<details><summary>Modelling approach</summary><p>The ARMA component models the conditional mean of returns. The GARCH component models conditional variance, allowing forecasts of volatility to respond to recent shocks.</p></details>
-</article>
-<article class="card">
-<p class="eyebrow">ESG research</p>
-<h3>CSR &amp; Corporate Financial Performance</h3>
-<p>Used econometric analysis in Stata to examine the relationship between corporate social responsibility and financial performance.</p>
-<details><summary>Research perspective</summary><p>The research question is relevant to analysts assessing how sustainability initiatives relate to firm performance. The strength of that inference depends on the data and model assumptions.</p></details>
 </article>
 </div>
 </section>
