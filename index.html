@@ -8,6 +8,20 @@
 <style>
 :root{color-scheme:light;--paper:#f8f7f4;--ink:#242424;--muted:#555550;--line:#d6d2c9;--accent:#c9b59b}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}a{color:inherit;text-underline-offset:.27em}a:focus-visible{outline:2px solid #84674b;outline-offset:5px}header,main,footer{width:min(100% - 3rem,70rem);margin:auto}header,footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.25rem 0}header{border-bottom:1px solid var(--line)}nav{display:flex;flex-wrap:wrap;gap:clamp(.85rem,3vw,2rem)}nav a,.brand{text-decoration:none}nav a:hover,.brand:hover{text-decoration:underline}.brand,h1,h2,h3{font-family:Georgia,serif;font-weight:400}h1,h2,h3,p{margin:0}h1{font-size:clamp(4rem,11vw,9rem);line-height:.98;letter-spacing:-.065em}h2{font-size:clamp(2.3rem,5vw,4rem);line-height:1.05;letter-spacing:-.04em}h3{font-size:clamp(1.65rem,3vw,2.65rem);line-height:1.08;letter-spacing:-.025em}.hero{padding:clamp(4rem,11vw,9rem) 0;display:grid;gap:1.1rem}.eyebrow{font-size:.875rem;letter-spacing:.13em;text-transform:uppercase}.intro{max-width:34rem;color:var(--muted);font-size:1.15rem}.cta{display:inline-block;justify-self:start;padding:.65rem 1.15rem;background:var(--ink);color:var(--paper);text-decoration:none;margin-top:.7rem}.cta:hover{background:#484642}.work{border-top:1px solid var(--line);padding:2.5rem 0 4rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.5rem}.card{display:grid;align-content:start;gap:1rem;background:#eeece7;padding:clamp(1.4rem,4vw,2.6rem)}.lead{grid-column:1/-1;background:var(--ink);color:var(--paper)}.lead .eyebrow{color:var(--accent)}.card p{max-width:49rem}.tools{font-size:.9rem;font-weight:600}details{border-top:1px solid #888;padding-top:.8rem}details p{margin-top:.65rem}summary{cursor:pointer}footer{border-top:1px solid var(--line)}@media(max-width:40rem){.grid{grid-template-columns:1fr}header,main,footer{width:calc(100% - 2rem)}}
+
+#work,#contact{scroll-margin-top:1.5rem}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.metrics div{border-top:1px solid #888;padding-top:.8rem}
+.metrics dt{font-size:.875rem;color:var(--accent)}
+.metrics dd{margin:0;font:clamp(1.5rem,4vw,2.6rem)/1.2 Georgia,serif}
+.case{display:grid;gap:.65rem;margin-top:.65rem}
+.case h4{margin:0;font-size:1.1rem}
+.results{width:100%;max-width:49rem;border-collapse:collapse;text-align:left}
+.results caption{text-align:left;font-weight:600;margin-bottom:.5rem}
+.results td,.results th{border-bottom:1px solid #777;padding:.65rem .5rem;vertical-align:top;overflow-wrap:anywhere}
+.contact{border-top:1px solid var(--line);padding:2.5rem 0 3.5rem;display:grid;gap:1rem}
+.contact a{justify-self:start;text-decoration:underline}
+@media(max-width:36rem){.metrics{grid-template-columns:1fr}.results td,.results th{padding:.65rem .3rem}}
 </style>
 </head>
 <body>
@@ -27,22 +41,40 @@
 <p class="eyebrow">MSc dissertation · Corporate finance</p>
 <h3>Corporate Governance &amp; Cash Holdings</h3>
 <p>Examined whether CEO gender and board independence were associated with cash holdings among US listed firms.</p>
-<p class="tools">30,571 firm-year observations in the final dataset · 2000–2024 · Stata</p>
-<details>
-<summary>Read the dissertation case study</summary>
-<h4>Research question</h4>
-<p>How do CEO gender and board independence relate to corporate liquidity? I examined both factors in the same analysis of US publicly listed firms.</p>
-<h4>Data and method</h4>
-<p>I merged Compustat, ExecuComp and BoardEx data in Stata. The final dataset contained 30,571 firm-year observations, with 28,940 used in the baseline model with firm and year fixed effects. I compared model specifications and clustered standard errors by firm in the fixed-effects model.</p>
-<h4>Findings</h4>
-<p>Female CEO leadership was positively associated with cash holdings in the baseline models. In the model with firm and year fixed effects, the association was significant at the 10% level. The estimated association with board independence was negative in simpler models and became statistically insignificant after adding firm fixed effects. The interaction analysis provided no robust evidence that board independence changed the association between CEO gender and cash holdings.</p>
-<h4>What the evidence supports</h4>
-<p>The main estimates kept their direction in robustness checks but lost statistical significance. For an analyst assessing liquidity policy, the results show how much the interpretation can depend on model choice. The study estimates associations, and causal interpretation would require a different research design.</p>
-</details>
+<dl class="metrics" aria-label="Dissertation sample">
+<div><dt>Final dataset</dt><dd>30,571</dd><dt>firm-year observations</dt></div>
+<div><dt>Baseline fixed-effects model</dt><dd>28,940</dd><dt>firm-year observations</dt></div>
+<div><dt>US publicly listed firms</dt><dd>2000–2024</dd><dt>study period</dt></div>
+</dl>
+<section class="case" aria-labelledby="method">
+<h4 id="method">How I built and tested the dataset</h4>
+<p>I combined Compustat financial statements, ExecuComp executive records and BoardEx governance data in Stata. I checked for duplicate firm-years and measured cash holdings as cash and short-term investments divided by total assets.</p>
+<p>I compared five regression specifications, from a simple comparison to a model with firm and year fixed effects. The final model accounts for stable differences across firms and common changes over time. I clustered standard errors by firm.</p>
+</section>
+<section class="case" aria-labelledby="findings">
+<h4 id="findings">What the results showed</h4>
+<table class="results">
+<caption>Baseline model with firm and year fixed effects</caption>
+<thead><tr><th scope="col">Variable</th><th scope="col">Estimate</th><th scope="col">Statistical evidence</th></tr></thead>
+<tbody>
+<tr><th scope="row">Female CEO</th><td>+0.009</td><td>Significant at the 10% level</td></tr>
+<tr><th scope="row">Board independence</th><td>−0.025</td><td>Statistically insignificant</td></tr>
+</tbody>
+</table>
+<p>The CEO coefficient corresponds to an estimated 0.9 percentage point higher cash-to-assets ratio. Board independence showed a negative association in simpler models, with weaker evidence once firm fixed effects were added. The interaction analysis gave no robust evidence that board independence changed the CEO association.</p>
+</section>
+<section class="case" aria-labelledby="checks">
+<h4 id="checks">Robustness and interpretation</h4>
+<p>I checked an alternative cash ratio, excluded 2020 and 2021, and tested one-year lags. The main estimates kept their direction and lost statistical significance across these checks. The results describe associations. An analyst assessing corporate liquidity should weigh them alongside firm-specific financial drivers.</p>
+</section>
 </article>
 </div>
 </section>
+<section class="contact" id="contact" aria-labelledby="contact-title">
+<h2 id="contact-title">Contact</h2>
+<p>For finance, analytics and strategy opportunities, send me a message on LinkedIn.</p>
+<nav aria-label="Contact links"><a href="https://www.linkedin.com/in/ailunlin/">Message Ellen on LinkedIn</a><a href="https://github.com/ailunlin">Ellen’s GitHub</a></nav>
+</section>
 </main>
-<footer id="contact"><span>Ellen Lin</span><nav aria-label="Contact"><a href="https://github.com/ailunlin">GitHub</a></nav></footer>
 </body>
 </html>
