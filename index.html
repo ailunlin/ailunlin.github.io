@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ai-Lun (Ellen) Lin | Financial Analysis &amp; Business Analytics</title>
-<meta name="description" content="Explore Ellen Lin’s work in retail finance, Excel reconciliation, option pricing dashboard testing and corporate finance research in Stata.">
+<meta name="description" content="Explore Ellen Lin’s work in retail finance, Excel reconciliation, currency risk analysis with Option Lab and corporate finance research in Stata.">
 <link rel="canonical" href="https://ailunlin.github.io/">
 <meta property="og:title" content="Ai-Lun (Ellen) Lin | Finance &amp; Business Analytics">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ailunlin.github.io/">
-<meta property="og:description" content="How I improved daily sales reconciliation, tested an option pricing dashboard and studied corporate cash holdings.">
+<meta property="og:description" content="How I improved daily sales reconciliation, compared currency hedges for a simulated retail order and studied corporate cash holdings.">
 <style>
 :root{color-scheme:light;--paper:#f8f7f4;--ink:#242424;--muted: #666764;--line:#b4b2ac;--accent:#b4a18a}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}a{color:inherit;text-underline-offset:.27em}a:focus-visible{outline:2px solid #84674b;outline-offset:5px}header,main,footer{width:min(100% - 3rem,70rem);margin:auto}header,footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.25rem 0}header{border-bottom:1px solid var(--line)}nav{display:flex;flex-wrap:wrap;gap:clamp(.85rem,3vw,2rem)}nav a,.brand{text-decoration:none}nav a:hover,.brand:hover{text-decoration:underline}.brand,h1,h2,h3{font-family:Georgia,serif;font-weight:400}h1,h2,h3,p{margin:0}h1{font-size:clamp(3.8rem,8vw,6.8rem);line-height:.98;letter-spacing:-.065em}h2{font-size:clamp(2.3rem,5vw,4rem);line-height:1.05;letter-spacing:-.04em}h3{font-size:clamp(1.65rem,3vw,2.65rem);line-height:1.08;letter-spacing:-.025em}.hero{padding:clamp(2.25rem,5.5vw,5.2rem) 0;display:grid;gap:.8rem}.eyebrow{font-size:.875rem;letter-spacing:.13em;text-transform:uppercase}.intro{max-width:42rem;color:var(--muted);font-size:1.15rem}.cta{display:inline-block;justify-self:start;padding:.65rem 1.15rem;background:var(--ink);color:var(--paper);text-decoration:none;margin-top:.7rem}.cta:hover{background:#484642}.work{border-top:1px solid var(--line);padding:2.5rem 0 4rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.5rem}.card{display:grid;align-content:start;gap:1rem;background:#eeece7;padding:clamp(1.4rem,4vw,2.6rem)}.lead{grid-column:1/-1;background:var(--ink);color:var(--paper)}.lead .eyebrow{color:var(--accent)}.card p{max-width:49rem}.tools{font-size:.9rem;font-weight:600}details{border-top:1px solid #888;padding-top:.8rem}details p{margin-top:.65rem}summary{cursor:pointer}footer{border-top:1px solid var(--line)}@media(max-width:40rem){.grid{grid-template-columns:minmax(0,1fr)}header,main,footer{width:calc(100% - 2rem)}}
@@ -69,12 +69,12 @@ summary{font-weight:600;padding:.35rem 0}details .case{margin:1rem 0 2rem}.work{
 <h2 id="projects-title">Projects</h2>
 <div class="grid">
 <article class="card">
-<p class="eyebrow">Financial modelling · Python &amp; JavaScript</p>
+<p class="eyebrow">Scenario analysis · Currency risk</p>
 <h3>Option Lab</h3>
-<p>How closely does a simulation track a Black–Scholes option price?</p>
-<p>I defined requirements and tested this AI-assisted dashboard across four preset market scenarios. I checked call and put price comparisons and the charts showing how estimates change as the number of simulations increases.</p>
+<p>Can a Taipei boutique keep a <strong>€100,000 order</strong> from Milan within a <strong>NT$3.6 million budget</strong>?</p>
+<p>In this simulated case, I compared buying euros on the payment date, locking in a forward rate and buying a euro call. The forward fixes the cost at NT$3.54 million. The call caps it at NT$3.56 million including the premium, while letting the buyer benefit if the euro falls.</p>
 <div class="actions"><a class="cta" href="/option-lab/">Open Option Lab</a><a href="https://github.com/ailunlin/option-lab">View code &amp; results</a></div>
-<p class="focus">Try a market scenario in your browser. The original <a href="https://option-lab-j4cheu6wq7houb3oubmmfx.streamlit.app/">Python app</a> is also available on Streamlit.</p>
+<p class="focus">I defined the requirements and tested the pricing comparisons in the original <a href="https://option-lab-j4cheu6wq7houb3oubmmfx.streamlit.app/">Python app</a>. The browser edition adds four business cases and <a href="/option-lab/#strategy">strategy comparisons</a>.</p>
 </article>
 <article class="card">
 <p class="eyebrow">Worked example · European options</p>
@@ -85,8 +85,8 @@ summary{font-weight:600;padding:.35rem 0}details .case{margin:1rem 0 2rem}.work{
 <tbody><tr><th scope="row">Black–Scholes</th><td>$10.4506</td><td>$5.5735</td></tr>
 <tr><th scope="row">Monte Carlo</th><td>$10.4205</td><td>$5.6122</td></tr></tbody>
 </table>
-<p>With 100,000 simulations and a fixed seed of 42, the call estimate differed from the analytical price by about three cents. At 50% volatility the analytical call price rose to $21.79.</p>
-<p class="focus">Both methods assume constant volatility and no dividends. Their agreement tests numerical consistency under those assumptions.</p>
+<p>I compared 100,000 Monte Carlo draws with Black–Scholes. In this example, the call estimate differed by three cents and the put by four. Increasing volatility to 50% raised the analytical call value to $21.79.</p>
+<p class="focus"><a href="/option-lab/#pricing">Change the assumptions</a> or <a href="/option-lab/#research">download a valuation report</a>. This separate equity example uses seed 42, constant volatility and no dividends.</p>
 </article></div></section>
 <section class="work" id="work" aria-labelledby="work-title">
 <h2 id="work-title">Selected research</h2>
