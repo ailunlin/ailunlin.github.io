@@ -3,13 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Option Lab · European option pricing | Ellen Lin</title>
-<meta name="description" content="Compare Black–Scholes and Monte Carlo prices for European calls and puts. Explore simulated paths, payoffs and convergence in Ellen Lin’s interactive finance project.">
+<title>Option Lab · Cases & European option pricing | Ellen Lin</title>
+<meta name="description" content="Try a retail currency hedge, test option strategies and explore Greeks, Monte Carlo pricing and market history with Ellen Lin.">
 <meta name="theme-color" content="#f8f7f4">
 <link rel="canonical" href="https://ailunlin.github.io/option-lab/">
 <link rel="stylesheet" href="lab.css">
-<script defer src="model.js"></script>
-<script defer src="lab.js"></script>
+<link rel="stylesheet" href="edition.css">
+<script defer src="model.js?v=2"></script>
+<script defer src="finance.js"></script>
+<script defer src="report.js"></script>
+<script defer src="lab.js?v=2"></script>
+<script defer src="cases.js"></script>
+<script defer src="edition.js"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -30,11 +35,83 @@
   <a class="portfolio" href="../#projects">Portfolio <svg class="icon"><use href="#out"/></svg></a>
 </nav></header>
 <main>
+
   <div class="intro">
     <div><h1>Option <em>Lab</em></h1>
-      <p>Compare two ways to price a European option.</p>
+      <p id="deck">Explore how financial decisions play out.</p>
     </div>
-    <div class="scenarios" role="group" aria-label="Market scenario">
+    <a class="report-jump" href="#research">Analyst report <svg class="icon"><use href="#download"/></svg></a>
+  </div>
+  <div class="ed-nav" role="navigation" aria-label="Lab sections">
+    <a href="#explore" aria-current="page">Explore</a><a href="#pricing">Pricing Lab</a><a href="#strategy">Strategy Studio</a><a href="#replay">Market Replay</a><a href="#greeks">Greeks</a><a href="#research">Research</a>
+  </div>
+  <section data-page="explore" aria-label="Business case simulator" hidden>
+    <div class="case-top">
+      <div id="orders" class="choices" role="group" aria-label="Business case"></div>
+      <button id="language" type="button">繁中</button>
+    </div>
+    <div class="spread">
+      <aside class="slip">
+        <div class="folio"><span id="paper-kind"></span><span id="issue"></span></div>
+        <div class="drawing"><div id="bag"><svg viewBox="0 0 276 202" aria-hidden="true">
+          <defs>
+            <pattern id="ol-shade" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V3" stroke="currentColor" stroke-width="1.25"/></pattern>
+            <pattern id="ol-side" width="2.8" height="2.8" patternUnits="userSpaceOnUse" patternTransform="rotate(-46)"><path d="M0 0V3" stroke="currentColor" stroke-width="1.6"/></pattern>
+            <pattern id="ol-shadow" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(84)"><path d="M0 0V2" stroke="currentColor" stroke-width=".85"/></pattern>
+          </defs>
+          <g fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M11 171L188 159 257 165 192 187 69 181Z" fill="url(#ol-shadow)" stroke="none" opacity=".7"/>
+            <path d="M16 172L221 185m-184-7 114 8m42-8 70-13m-165 18 90 6" stroke-width=".52"/>
+            <path d="M116 70C114 7 170 1 180 45L184 71H178C174 4 119 19 122 71Z" fill="url(#ol-shade)" stroke-width="1.5"/>
+            <path d="M64 62L102 55 219 62 240 163Q241 166 237 167L197 182 46 171Q40 171 42 164Z" fill="var(--paper)" stroke-width="1.7"/>
+            <path d="M64 62L102 55 219 62 191 72Z" fill="url(#ol-side)"/>
+            <path d="M191 72L219 62 240 164 196 182Z" fill="url(#ol-shade)"/>
+            <path d="M206 68L223 156 198 176Z" fill="url(#ol-side)"/>
+            <path d="M218 67L235 163 200 176M202 171L222 158 235 163M207 69L226 156" stroke-width="1.25"/>
+            <path d="M65 68L47 166 192 177 188 75" stroke-width="1.3"/>
+            <path d="M68 69L50 163 189 174 185 79" stroke-width=".75" stroke-dasharray="2 2"/>
+            <path d="M63 61L192 71Q195 110 170 119L130 130 108 128 78 115Q56 106 63 61Z" fill="url(#ol-shade)"/>
+            <path d="M63 61L192 71Q191 106 171 113L130 125 108 123 78 110Q58 102 63 61Z" fill="var(--paper)" stroke-width="1.6"/>
+            <path d="M66 65Q61 100 82 107L113 120 130 121 169 110Q189 104 189 74" stroke-width=".9" stroke-dasharray="2 2"/>
+            <path d="M63 61L192 71m-127-7 126 10M55 116L45 167 65 169M192 168L183 162l-16 10" stroke-width=".65"/>
+            <path d="M88 75C87 0 155-5 158 79L152 81C150 7 93 12 94 75Z" fill="var(--paper)" stroke-width="1.8"/>
+            <path d="M90 70C91 6 153 0 155 77" stroke-width=".8"/>
+            <g fill="var(--foil)">
+              <rect x="83" y="69" width="16" height="9" rx="3" transform="rotate(5 91 74)"/>
+              <rect x="147" y="74" width="16" height="9" rx="3" transform="rotate(5 155 78)"/>
+              <g transform="rotate(4 120 118)">
+                <rect x="106" y="112" width="28" height="17" rx="2"/>
+                <rect x="109" y="115" width="22" height="11" rx="1" fill="var(--paper)"/>
+                <ellipse cx="120" cy="120" rx="6" ry="3.5"/>
+              </g>
+            </g>
+            <path d="M58 125l-6 35m8-24-4 24m6-16-3 14m115-28 9 31m-5-40 7 34M92 83l-4 13m68-8 1 12m-91 2 12 8" stroke-width=".65"/>
+            <path d="M155 70Q196 58 208 97M157 67Q201 57 210 96" stroke-width="1.2"/>
+            <g transform="rotate(-14 212 109)"><path d="M200 101L208 94 216 94 223 102V136H200Z" fill="var(--foil)"/><path d="M203 103L209 97H215L220 103V133H203Z" stroke-dasharray="2 2" stroke-width=".7"/><circle cx="212" cy="101" r="2.1" fill="var(--paper)"/><path d="M208 125L216 117m-8 4 8-8m-8 4 8-8" stroke-width=".8"/></g>
+          </g>
+        </svg></div><div id="sketch"></div></div>
+        <div class="invoice"><h3 id="route"></h3><div id="lot"></div><strong id="sum"></strong><div id="due"></div></div>
+      </aside>
+      <div id="brief">
+        <div id="day" class="eyebrow"></div>
+        <div aria-live="polite"><h2 id="question"></h2><p id="lead"></p></div>
+        <div id="offers"></div>
+        <div id="outcome" hidden>
+          <div class="line"><label id="settle-label" for="settle"></label><output id="settle-value" for="settle"></output></div>
+          <input type="range" id="settle">
+          <table id="costs"></table>
+          <button class="under" id="again"></button>
+        </div>
+        <div class="fine" id="disclosure"></div>
+      </div>
+    </div>
+    <div class="quiz" id="predict">
+      <div><div class="eyebrow" id="quiz-index"></div><h2 id="quiz-prompt"></h2><p id="facts"></p></div>
+      <div><div id="answers"></div><div id="solution" aria-live="polite"></div><button id="another" class="under" hidden></button></div>
+    </div>
+  </section>
+  <section data-page="pricing" aria-label="Pricing Lab">
+    <div class="bar"><h2>European options</h2>    <div class="scenarios" role="group" aria-label="Market scenario">
       <span class="kicker">Market scenario</span>
       <div class="switch" id="cases">
         <button aria-pressed="true" data-case="normal">Normal</button>
@@ -93,10 +170,73 @@
       <div id="detail" hidden></div>
     </section>
   </div>
-  <section class="reading" aria-labelledby="finding">
-    <h2 id="finding">What changes with volatility?</h2>
+
+    <section class="two live">
+      <div><div class="eyebrow">Monte Carlo live</div><h2>How close is close enough?</h2><p id="live-copy"></p><p class="fine">Playback shows nested samples on a log scale. The separate price paths above unfold with the clock. Their time axis is independent of sample size.</p></div>
+      <div>
+        <div class="line tools"><button class="solid" id="live-play">Play simulation</button><select aria-label="Live option type" id="live-kind"><option value="call">Call</option><option value="put">Put</option></select><select aria-label="Simulation speed" id="live-speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+        <div id="live-chart" class="chart"></div>
+        <div class="line"><label for="live-time">Sample size</label><output for="live-time" id="draws"></output></div>
+        <input type="range" id="live-time" min="0" max="180" value="0">
+      </div>
+    </section>
+    <div class="two scenario-note"><div><div class="eyebrow">Reading the results</div><h2>What changed?</h2><button id="pin" class="under">Pin current inputs</button></div><div><p id="changes"></p><p id="diffs"></p><a href="#greeks">Explore the sensitivities →</a></div></div>
+  </section>
+  <section data-page="strategy" aria-label="Strategy Studio" hidden>
+    <div class="bar"><h2>Strategy Studio</h2><span class="fine">USD per unit · At expiry</span></div>
+    <div class="two studio">
+      <div>
+        <label for="template">Starting strategy</label><select id="template"></select>
+        <div class="line"><span class="fine">Signed units</span><span class="fine">Instrument &amp; strike ($)</span></div>
+        <div id="legs"></div>
+        <div class="line"><button id="add" class="under">+ Add leg</button><button id="compare" class="under">Pin for comparison</button></div>
+        <p class="fine">Positive units buy, negative units sell. Entry prices come from Pricing Lab, with a separate strike for each option. Excludes interest on cash, fees and margin.</p>
+        <p id="studio-error" role="alert"></p>
+        <p id="basis"></p><a href="#pricing">Edit market inputs →</a>
+      </div>
+      <div>
+        <div class="line"><h3>Profit &amp; loss</h3><button id="unpin" class="under" hidden>Remove comparison</button></div>
+        <div id="pnl" class="chart tall"></div>
+        <div class="line"><label for="terminal">Stock at expiry</label><output for="terminal" id="terminal-value"></output></div><input id="terminal" type="range" min="0" max="2000" value="1000">
+        <div id="compare-table" aria-live="polite"></div>
+        <p id="pinned-legs" class="fine"></p>
+      </div>
+    </div>
+  </section>
+  <section data-page="replay" aria-label="Market Replay" hidden>
+    <div class="bar"><h2>Market Replay</h2><select id="event" aria-label="Market event"></select></div>
+    <div class="two">
+      <div><div class="eyebrow" id="when"></div><h2 id="headline"></h2><p id="story"></p><p id="historical" class="fine"></p>
+      <div class="line tools"><button class="solid" id="rp-play">Play</button><button id="prev" aria-label="Previous event date">←</button><button id="next" aria-label="Next event date">→</button><select id="rp-speed" aria-label="Replay speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+      <input id="rp-time" type="range" min="0" max="4" aria-label="Event date">
+      <p class="fine">One step per event. Equity prices, volatility and valuations are hypothetical. The model uses a $100 strike and rolls time forward from a one-year expiry.</p></div>
+      <div><div class="line"><h3>Model path</h3><select id="track" aria-label="Replay chart"><option value="call">Call &amp; put</option><option value="spot">Stock</option><option value="vol">Volatility</option></select></div>
+      <div class="chart" id="history"></div><table id="tape"></table></div>
+    </div>
+  </section>
+  <section data-page="greeks" aria-label="Greeks Playground" hidden>
+    <div class="bar"><h2>Greeks Playground</h2><select id="g-kind" aria-label="Greek option type"><option value="call">Call</option><option value="put">Put</option></select></div>
+    <div id="greek-menu" class="choices" role="group" aria-label="Sensitivity"></div>
+    <div class="two">
+      <div><div id="g-unit" class="eyebrow"></div><h2 id="g-title"></h2><p id="g-read" aria-live="polite"></p><div class="line"><label for="shock" id="driver"></label><output id="magnitude" for="shock"></output></div><input type="range" id="shock" min="0" max="200" value="100"><button class="under" id="zero">Reset change</button>
+      <p class="fine" id="g-base"></p><a href="#pricing">Set starting inputs →</a></div>
+      <div><h3 id="g-caption"></h3><div class="chart tall" id="g-chart"></div><table id="sensitivity"></table></div>
+    </div>
+  </section>
+  <section data-page="research" aria-label="Research" hidden>
+    <div class="bar"><h2>Research</h2><a href="#pricing">Edit pricing inputs →</a></div>
+    <div class="two">
+      <div class="report-panel"><div class="eyebrow">Analyst report &nbsp; / &nbsp; 01</div><h2>European option valuation</h2><p id="synopsis"></p>
+      <button id="pdf" class="solid" disabled>Download PDF ↓</button>
+      <p class="fine" id="pdf-msg" role="status"></p></div>
+      <div><h3>Current assumptions</h3><p id="r-inputs"></p><div id="r-prices"></div><p class="fine">The PDF records this pricing run, five sensitivities, modelling assumptions and limitations. Cases, replay and strategy positions are independent of this report.</p></div>
+    </div>
+      <section class="reading" aria-labelledby="finding">
+    <h2 id="finding">Worked example · What changes with volatility?</h2>
     <p>With the stock and strike both at $100, increasing volatility from 20% to 50% raises the one-year Black–Scholes call from <strong>$10.45 to $21.79</strong>. A call benefits from a larger upside, while its payoff below the strike stays at zero.</p>
     <p>With the same 100,000 draws, the simulated put misses its benchmark by about <strong>$0.04</strong> in the normal case and <strong>$0.11</strong> at high volatility. A single run shows the size of the gap. Repeated samples would be needed to estimate precision.</p>
+  </section>
+
   </section>
   <details id="method">
     <summary>Method &amp; assumptions</summary>
@@ -104,7 +244,7 @@
       <div><h3>Pricing</h3><p>The Black–Scholes formula and the simulation assume European exercise, no dividends, a constant interest rate and constant volatility. Rates are annual and continuously compounded. Each price is for one unit of the underlying.</p>
       <p>Monte Carlo averages discounted payoffs at expiry. The gap is the absolute difference from Black–Scholes, computed before rounding. These examples use hypothetical inputs.</p></div>
       <div><h3>Reproducibility</h3><p>Both editions use seed 42. The browser reproduces the Python project’s NumPy PCG64 normal draws locally. Each larger sample includes the previous draws. A larger sample can still produce a larger gap on an individual run.</p>
-      <p>Each preset loads the original one-year example with a $100 strike and 5% rate. Change the inputs to test your own assumptions. The simulation count sets the valuation sample. The paths selector only changes the illustration.</p></div>
+      <p>Each preset loads the original one-year example with a $100 strike and 5% rate. Change the inputs to test your own assumptions. The simulation count sets the valuation sample. The path count only changes the illustration. Live playback reveals the same sample in stages. The clock controls the display, not the computation time.</p></div>
     </div>
   </details>
   <details>
@@ -114,6 +254,10 @@
       <div><h3>Python &amp; Streamlit</h3><p>The original app includes the Python performance test and optional owner-only AI commentary. Streamlit may need time to wake up. All public charts and calculations above work independently.</p>
       <a href="https://option-lab-j4cheu6wq7houb3oubmmfx.streamlit.app/">Open the original app ↗</a></div>
     </div>
+  </details>
+  <details><summary>Sources &amp; scope</summary>
+    <div class="notes"><div><h3>Case studies</h3><p>Fictional business decisions for education. Quotes are illustrative. Settlement totals omit fees, funding, tax and counterparty risk. Cases use fixed premiums, separate from the equity model.</p><a href="https://www.trade.gov/foreign-exchange-risk">International Trade Administration · FX risk ↗</a></div>
+    <div><h3>Models and events</h3><p>Historical policy levels come from the <a href="https://www.federalreserve.gov/monetarypolicy/openmarket.htm">Federal Reserve</a>. Replay prices and volatilities are illustrative. For background see the Options Industry Council on <a href="https://www.optionseducation.org/advancedconcepts/understanding-options-greeks">Greeks</a>, <a href="https://www.optionseducation.org/strategies/all-strategies/long-straddle">straddles</a> and <a href="https://www.optionseducation.org/strategies/all-strategies/bull-call-spread-debit-call-spread">call spreads</a>.</p></div></div>
   </details>
 </main>
 <footer><a href="../#projects">← Ellen Lin’s portfolio</a><a href="https://github.com/ailunlin/ailunlin.github.io/tree/main/option-lab">Browser source ↗</a></footer>

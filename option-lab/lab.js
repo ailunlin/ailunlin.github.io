@@ -12,6 +12,11 @@ const fields = [
   ['years','Time to expiry','yr',.1,5,.1,5,.1]
 ];
 let p, exact, series=[], plot='paths', requested=0, timer, worker, focusAt;
+let timeline=[];
+function calculateHere(id){
+  const points=[];
+  finish({id,series:Pricing.simulate(p,points),timeline:points});
+}
 const fmtInput = (id,x) => id==='spot'||id==='strike' ? x.toFixed(2) : String(+x.toFixed(2));
 const shortMoney = x => '$'+compact(x);
 const kinds=['call','put'];
@@ -76,6 +81,7 @@ function update() {
   }
   $('error').textContent=issue;
   $('export').disabled=true;
+  window.dispatchEvent(new Event('pricing-start'));
   if (issue) return;
   p=q;
   $('summary').textContent='Spot '+usd(p.spot,2)+' · Strike '+usd(p.strike,2)+' · Vol '+Number((p.vol*100).toFixed(2))+'% · Rate '+Number((p.rate*100).toFixed(2))+'% · '+p.years+'y';
@@ -94,12 +100,13 @@ function update() {
   clearTimeout(timer);
   timer=setTimeout(()=>{
     if (worker) worker.postMessage({id,p});
-    else finish({id,series:Pricing.simulate(p)});
+    else calculateHere(id);
   },45);
 }
 function finish(result){
   if(result.id!==requested)return;
   series=result.series;
+  timeline=result.timeline;
   const last=series[series.length-1];
   for(const side of kinds){
     $('mc-'+side).textContent=usd(last[side]);
@@ -108,17 +115,18 @@ function finish(result){
   $('status').textContent='Black–Scholes call '+usd(exact.call)+', put '+usd(exact.put)+'. Monte Carlo call '+usd(last.call)+', put '+usd(last.put)+'.';
   $('export').disabled=!!$('error').textContent;
   if(plot==='convergence')draw();
+  window.dispatchEvent(new Event('pricing-finish'));
 }
 function startWorker() {
   if(location.protocol==='file:'||!window.Worker)return;
   try{
-    worker=new Worker('model.js');
+    worker=new Worker('model.js?v=2');
     worker.onmessage=e=>finish(e.data);
     worker.onerror=()=>{
       worker.terminate();
       worker=null;
       clearTimeout(timer);
-      finish({id:requested,series:Pricing.simulate(p)});
+      calculateHere(requested);
     };
   }catch { worker=null; }
 }
@@ -231,6 +239,7 @@ function draw(){
   }
   graph.setAttribute('viewBox','0 0 '+w+' '+h);
   graph.innerHTML=svg;
+  window.dispatchEvent(new Event('chart-ready'));
   $('plot-note').innerHTML=desc;
   focusAt=(value,relative=false)=>{
     const f=Math.max(0,Math.min(1,relative?value:(value-left)/(right-left)));

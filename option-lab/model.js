@@ -75,17 +75,21 @@ const Pricing = (() => {
     };
   }
   const normals = sampleSource();
-  function simulate(p) {
+  function simulate(p, timeline) {
     const {spot, strike, rate, vol, years, runs} = p;
     const z = normals(runs);
     const drift = (rate - .5*vol*vol)*years, sd = vol*Math.sqrt(years);
     const discount = Math.exp(-rate*years);
-    let calls=0, puts=0, next=100;
+    let calls=0, puts=0, next=100, checkpoint=100;
     const series=[];
     for (let j=1; j<=runs; j++) {
       const move = spot*Math.exp(drift + sd*z[j-1]) - strike;
       if (move>0) calls += move;
       else puts -= move;
+      if (timeline && j===checkpoint) {
+        timeline.push({n:j,call:discount*calls/j,put:discount*puts/j});
+        checkpoint=Math.round(100*Math.pow(runs/100,timeline.length/180));
+      }
       if (j===next) {
         series.push({n:j,call:discount*calls/j,put:discount*puts/j});
         next *= 10;
@@ -106,9 +110,12 @@ const Pricing = (() => {
       });
     });
   }
-  return {analytical,simulate,paths,normalSource};
+  return {analytical,simulate,paths,normalSource,cdf};
 })();
 if (typeof module !== 'undefined') module.exports = Pricing;
 if (typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope) {
-  self.onmessage = ({data:{id,p}}) => self.postMessage({id,series:Pricing.simulate(p)});
+  self.onmessage = ({data:{id,p}}) => {
+    const timeline=[];
+    self.postMessage({id,series:Pricing.simulate(p,timeline),timeline});
+  };
 }
