@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option Lab · European option pricing | Ellen Lin</title>
+<meta name="description" content="Compare Black–Scholes and Monte Carlo prices for European calls and puts. Explore simulated paths, payoffs and convergence in Ellen Lin’s interactive finance project.">
+<meta name="theme-color" content="#f8f7f4">
+<link rel="canonical" href="https://ailunlin.github.io/option-lab/">
+<link rel="stylesheet" href="lab.css">
+<script defer src="model.js"></script>
+<script defer src="lab.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="out" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></symbol>
+<symbol id="reset" viewBox="0 0 20 20"><path d="M3.5 8a7 7 0 1 1 .5 5M3 3v5.5h5.5"/></symbol>
+<symbol id="download" viewBox="0 0 20 20"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></symbol>
+<symbol id="chevron" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></symbol>
+</defs></svg>
+<header><nav aria-label="Project">
+  <a class="brand" href="../" aria-label="Ellen Lin, portfolio home">
+    <svg viewBox="0 0 42 28" aria-hidden="true"><g fill="none" stroke-width="1.65" stroke="currentColor">
+      <path d="M1 24Q17 24 23 3h17M1 24Q19 24 26 9h14M1 24Q22 24 29 15h11M1 24Q25 24 32 21h8"/>
+    </g></svg>Ellen Lin
+  </a>
+  <span class="context">Financial modelling</span>
+  <a href="#method">Method</a>
+  <a href="https://github.com/ailunlin/option-lab">GitHub <svg class="icon"><use href="#out"/></svg></a>
+  <a class="portfolio" href="../#projects">Portfolio <svg class="icon"><use href="#out"/></svg></a>
+</nav></header>
+<main>
+  <div class="intro">
+    <div><h1>Option <em>Lab</em></h1>
+      <p>Compare two ways to price a European option.</p>
+    </div>
+    <div class="scenarios" role="group" aria-label="Market scenario">
+      <span class="kicker">Market scenario</span>
+      <div class="switch" id="cases">
+        <button aria-pressed="true" data-case="normal">Normal</button>
+        <button aria-pressed="false" data-case="bull">Bull</button>
+        <button aria-pressed="false" data-case="bear">Bear</button>
+        <button aria-pressed="false" data-case="high">High volatility</button>
+      </div>
+    </div>
+  </div>
+  <noscript><p class="fallback">The base case and worked examples are shown below. Enable JavaScript to change the inputs or <a href="https://github.com/ailunlin/option-lab#worked-example">read the results on GitHub</a>.</p></noscript>
+  <div class="workbench">
+    <section class="inputs" id="inputs" aria-labelledby="parameters">
+      <div class="line"><h2 id="parameters">Inputs</h2><button id="restore"><svg class="icon"><use href="#reset"/></svg>Reset</button></div>
+      <div id="controls"></div>
+      <label class="runs" for="runs">Simulations</label>
+      <div class="select"><select id="runs"><option value="1000">1,000</option><option value="10000">10,000</option><option selected value="100000">100,000</option><option value="1000000">1,000,000</option></select><svg class="icon"><use href="#chevron"/></svg></div>
+      <p id="error" role="alert"></p>
+      <a class="mobile-inputs" href="#valuation">View prices ↑</a>
+    </section>
+    <section class="results" id="valuation" aria-label="Option prices and charts">
+      <div class="line">
+        <h2>Valuation <small>USD</small></h2>
+        <button id="export"><svg class="icon"><use href="#download"/></svg>Export CSV</button>
+      </div>
+      <p id="summary"></p>
+      <table class="prices">
+        <caption class="sr">Estimated price per unit in US dollars and the absolute difference between models</caption>
+        <thead><tr><th scope="col">Option</th><th scope="col">Black–Scholes</th><th scope="col">Monte Carlo</th><th scope="col">Abs. gap</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Call</th><td id="call">$10.4506</td><td id="mc-call">$10.4205</td><td id="gap-call">$0.0300</td></tr>
+          <tr><th scope="row">Put</th><td id="put">$5.5735</td><td id="mc-put">$5.6122</td><td id="gap-put">$0.0387</td></tr>
+        </tbody>
+      </table>
+      <a class="mobile-inputs" href="#inputs">Adjust inputs ↓</a>
+      <p class="sr" id="status" role="status"></p>
+      <div class="plot-head">
+        <div id="plots" role="group" aria-label="Chart">
+          <button aria-pressed="true" data-plot="paths">Price paths</button>
+          <button aria-pressed="false" data-plot="convergence">Convergence</button>
+          <button aria-pressed="false" data-plot="payoff">Payoff</button>
+        </div>
+        <div id="path-wrap" class="select"><select aria-label="Displayed price paths" id="count">
+          <option value="10">10 paths</option><option value="20">20 paths</option><option selected value="30">30 paths</option>
+          <option value="40">40 paths</option><option value="50">50 paths</option><option value="60">60 paths</option>
+          <option value="70">70 paths</option><option value="80">80 paths</option><option value="90">90 paths</option><option value="100">100 paths</option>
+        </select><svg class="icon"><use href="#chevron"/></svg></div>
+        <div id="kind-wrap" class="select" hidden><select aria-label="Option type" id="kind"><option value="call">Call</option><option value="put">Put</option></select><svg class="icon"><use href="#chevron"/></svg></div>
+      </div>
+      <figure>
+        <div id="chart" role="img" aria-label="Simulated prices" tabindex="0" aria-describedby="plot-note">
+          <svg id="graph" aria-hidden="true"></svg>
+          <div id="marker" hidden></div><div id="tip" hidden></div>
+        </div>
+        <figcaption id="plot-note"></figcaption>
+      </figure>
+      <div id="detail" hidden></div>
+    </section>
+  </div>
+  <section class="reading" aria-labelledby="finding">
+    <h2 id="finding">What changes with volatility?</h2>
+    <p>With the stock and strike both at $100, increasing volatility from 20% to 50% raises the one-year Black–Scholes call from <strong>$10.45 to $21.79</strong>. A call benefits from a larger upside, while its payoff below the strike stays at zero.</p>
+    <p>With the same 100,000 draws, the simulated put misses its benchmark by about <strong>$0.04</strong> in the normal case and <strong>$0.11</strong> at high volatility. A single run shows the size of the gap. Repeated samples would be needed to estimate precision.</p>
+  </section>
+  <details id="method">
+    <summary>Method &amp; assumptions</summary>
+    <div class="notes">
+      <div><h3>Pricing</h3><p>The Black–Scholes formula and the simulation assume European exercise, no dividends, a constant interest rate and constant volatility. Rates are annual and continuously compounded. Each price is for one unit of the underlying.</p>
+      <p>Monte Carlo averages discounted payoffs at expiry. The gap is the absolute difference from Black–Scholes, computed before rounding. These examples use hypothetical inputs.</p></div>
+      <div><h3>Reproducibility</h3><p>Both editions use seed 42. The browser reproduces the Python project’s NumPy PCG64 normal draws locally. Each larger sample includes the previous draws. A larger sample can still produce a larger gap on an individual run.</p>
+      <p>Each preset loads the original one-year example with a $100 strike and 5% rate. Change the inputs to test your own assumptions. The simulation count sets the valuation sample. The paths selector only changes the illustration.</p></div>
+    </div>
+  </details>
+  <details>
+    <summary>Project &amp; original Python app</summary>
+    <div class="notes">
+      <div><h3>Project work</h3><p>I defined the requirements and tested this AI-assisted project across four market scenarios, checking call and put prices and how simulation results converge. This interactive edition runs in your browser.</p><a href="https://github.com/ailunlin/option-lab#worked-example">Review the Python results ↗</a></div>
+      <div><h3>Python &amp; Streamlit</h3><p>The original app includes the Python performance test and optional owner-only AI commentary. Streamlit may need time to wake up. All public charts and calculations above work independently.</p>
+      <a href="https://option-lab-j4cheu6wq7houb3oubmmfx.streamlit.app/">Open the original app ↗</a></div>
+    </div>
+  </details>
+</main>
+<footer><a href="../#projects">← Ellen Lin’s portfolio</a><a href="https://github.com/ailunlin/ailunlin.github.io/tree/main/option-lab">Browser source ↗</a></footer>
+</body></html>
