@@ -56,6 +56,36 @@ for (const [id,label,unit,min,max,lo,hi,step] of fields) {
     if (input.getAttribute('aria-invalid')!=='true') input.value=fmtInput(id,+input.value);
   };
 }
+function inputLabels(){
+  for (const [id,name,unit] of fields) {
+    const title=word(name),suffix=word(unit),control=$(id);
+    document.querySelector('label[for="'+id+'"]').textContent=title;
+    control.setAttribute('aria-label',title+' ('+suffix+')');
+    $('s-'+id).setAttribute('aria-label',title+local(' slider','滑桿')+' ('+suffix+')');
+    if(unit==='yr')control.nextElementSibling.textContent=suffix;
+  }
+}
+function problem(name,min,max){
+  return local('Enter '+name.toLowerCase()+' from '+min+' to '+max+' with up to two decimals. Showing the last valid prices.',
+    word(name)+'請輸入 '+min+' 到 '+max+' 之間的數字，最多兩位小數。目前顯示上一次有效的估值。');
+}
+function describeInputs(q){
+  return [local('Spot ','股價 ')+usd(q.spot,2),local('Strike ','履約價 ')+usd(q.strike,2),
+    local('Vol ','波動率 ')+Number((q.vol*100).toFixed(2))+'%',local('Rate ','利率 ')+Number((q.rate*100).toFixed(2))+'%',q.years+local('y',' 年')].join(' · ');
+}
+function statusText(last){
+  return last?local('Black–Scholes call '+usd(exact.call)+', put '+usd(exact.put)+'. Monte Carlo call '+usd(last.call)+', put '+usd(last.put)+'.',
+    'Black–Scholes 買權 '+usd(exact.call)+'，賣權 '+usd(exact.put)+'。蒙地卡羅買權 '+usd(last.call)+'，賣權 '+usd(last.put)+'。'):local('Calculating','計算中');
+}
+window.addEventListener('locale-change',()=>{
+  inputLabels();
+  const bad=fields.find(([id])=>$(id).getAttribute('aria-invalid')==='true');
+  if(bad)$('error').textContent=problem(bad[1],bad[3],bad[4]);
+  $('summary').textContent=describeInputs(p);
+  $('status').textContent=statusText(series.at(-1));
+  draw();
+});
+inputLabels();
 function applyPreset(name) {
   const [spot,vol]=presets[name];
   const values={spot,strike:100,rate:5,vol,years:1};
@@ -76,7 +106,7 @@ function update() {
     const raw=$(id).value.trim(),num=Number(raw);
     const valid=/^(?:\d+\.?\d{0,2}|\.\d{1,2})$/.test(raw)&&num>=min&&num<=max;
     $(id).setAttribute('aria-invalid',String(!valid));
-    if(!valid&&!issue) issue='Enter '+label.toLowerCase()+' from '+min+' to '+max+' with up to two decimals. Showing the last valid prices.';
+    if(!valid&&!issue)issue=problem(label,min,max);
     q[id]=unit==='%' ? num/100 : num;
   }
   $('error').textContent=issue;
@@ -84,7 +114,7 @@ function update() {
   window.dispatchEvent(new Event('pricing-start'));
   if (issue) return;
   p=q;
-  $('summary').textContent='Spot '+usd(p.spot,2)+' · Strike '+usd(p.strike,2)+' · Vol '+Number((p.vol*100).toFixed(2))+'% · Rate '+Number((p.rate*100).toFixed(2))+'% · '+p.years+'y';
+  $('summary').textContent=describeInputs(p);
   const preset=Object.keys(presets).find(key=>p.spot===presets[key][0]&&p.vol===presets[key][1]/100&&p.strike===100&&p.rate===.05&&p.years===1);
   toggle('cases','case',preset);
   exact=Pricing.analytical(p);
@@ -94,7 +124,7 @@ function update() {
     $(side).textContent=usd(exact[side]);
     if(requested) $('mc-'+side).textContent=$('gap-'+side).textContent='…';
   }
-  $('status').textContent='Calculating';
+  $('status').textContent=statusText();
   draw();
   const id=++requested;
   clearTimeout(timer);
@@ -112,7 +142,7 @@ function finish(result){
     $('mc-'+side).textContent=usd(last[side]);
     $('gap-'+side).textContent=usd(Math.abs(last[side]-exact[side]));
   }
-  $('status').textContent='Black–Scholes call '+usd(exact.call)+', put '+usd(exact.put)+'. Monte Carlo call '+usd(last.call)+', put '+usd(last.put)+'.';
+  $('status').textContent=statusText(last);
   $('export').disabled=!!$('error').textContent;
   if(plot==='convergence')draw();
   window.dispatchEvent(new Event('pricing-finish'));
@@ -140,11 +170,11 @@ $('restore').onclick=()=>{
 };
 $('export').onclick=()=>{
   if(!series.length||$('export').disabled)return;
-  const rows=[['spot_usd','strike_usd','annual_rate','annual_volatility','years','seed','simulations','option','black_scholes_usd','monte_carlo_usd','absolute_gap_usd']];
-  for(const row of series)for(const s of kinds)rows.push([p.spot,p.strike,p.rate,p.vol,p.years,42,row.n,s,exact[s],row[s],Math.abs(row[s]-exact[s])]);
-  const href=URL.createObjectURL(new Blob([rows.map(row=>row.join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+  const rows=[isZH?['股價（美元）','履約價（美元）','年利率','年波動率','期限（年）','亂數種子','模擬次數','類型','Black–Scholes（美元）','蒙地卡羅（美元）','絕對價差（美元）']:['spot_usd','strike_usd','annual_rate','annual_volatility','years','seed','simulations','option','black_scholes_usd','monte_carlo_usd','absolute_gap_usd']];
+  for(const row of series)for(const s of kinds)rows.push([p.spot,p.strike,p.rate,p.vol,p.years,42,row.n,word(s),exact[s],row[s],Math.abs(row[s]-exact[s])]);
+  const href=URL.createObjectURL(new Blob([local('','\uFEFF'),rows.map(row=>row.join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
   const a=document.createElement('a');
-  a.href=href;a.download='option-lab-'+p.runs+'.csv';document.body.append(a);a.click();a.remove();
+  a.href=href;a.download='option-lab-'+p.runs+local('.csv','-zh-TW.csv');document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(href),1500);
 };
 
@@ -175,24 +205,24 @@ function draw(){
     const all=paths.flat();
     const low=Math.min(...all),high=Math.max(...all);
     [lo,hi,tick]=bounds(low,high,5);
-    desc=legend('ink','Simulated stock price')+(p.strike>=lo&&p.strike<=hi?legend('dash','Strike '+usd(p.strike,2)):'')+'<span>Risk-neutral paths over '+p.years+(p.years===1?' year':' years')+'.</span>';
-    chart.setAttribute('aria-label',n+' simulated stock price paths, starting at '+usd(p.spot,2)+'. Values span '+usd(low,2)+' to '+usd(high,2)+'.');
+    desc=legend('ink',local('Simulated stock price','模擬股價'))+(p.strike>=lo&&p.strike<=hi?legend('dash',local('Strike ','履約價 ')+usd(p.strike,2)):'')+'<span>'+local('Risk-neutral paths over '+p.years+(p.years===1?' year':' years')+'.','風險中立模型下的 '+p.years+' 年期股價路徑。')+'</span>';
+    chart.setAttribute('aria-label',local(n+' simulated stock price paths, starting at '+usd(p.spot,2)+'. Values span '+usd(low,2)+' to '+usd(high,2)+'.',n+' 條模擬股價路徑，起始股價為 '+usd(p.spot,2)+'，介於 '+usd(low,2)+' 和 '+usd(high,2)+' 之間。'));
   }else if(plot==='convergence'){
-    if (!series.length) {graph.innerHTML='';$('plot-note').textContent='Calculating…';focusAt=null;return}
+    if (!series.length) {graph.innerHTML='';$('plot-note').textContent=local('Calculating…','計算中…');chart.setAttribute('aria-label',local('Calculating','計算中'));focusAt=null;return}
     const a=series.map(row=>row[side]).concat(exact[side]);
     const low=Math.min(...a),high=Math.max(...a);
     const pad=Math.max(.001,(high-low)*.06);
     [lo,hi,tick]=bounds(low-pad,high+pad,5);
     if(hi-lo<.005) [lo,hi,tick]=bounds(low-.005,high+.005,4);
-    desc=legend('ink','Monte Carlo')+legend('dash','Black–Scholes')+'<span>Simulation count on a log scale.</span>';
-    chart.setAttribute('aria-label','Estimated '+side+' price as the simulation count rises. Values in the following table.');
-    $('detail').innerHTML='<table><caption class="sr">Convergence for the selected '+side+'</caption><thead><tr><th>Draws</th><th>Monte Carlo</th><th>Benchmark</th><th>Abs. gap</th></tr></thead><tbody>'+series.map(row=>'<tr><th scope="row">'+number(row.n,0)+'</th><td>'+usd(row[side])+'</td><td>'+usd(exact[side])+'</td><td>'+usd(Math.abs(row[side]-exact[side]))+'</td></tr>').join('')+'</tbody></table>';
+    desc=legend('ink',word('Monte Carlo'))+legend('dash','Black–Scholes')+'<span>'+local('Simulation count on a log scale.','橫軸為模擬次數，採對數刻度。')+'</span>';
+    chart.setAttribute('aria-label',local('Estimated '+side+' price as the simulation count rises. Values in the following table.',word(side)+'估值隨模擬次數增加而變化，數值詳見下表。'));
+    $('detail').innerHTML='<table><caption class="sr">'+local('Convergence for the selected '+side,word(side)+'估值收斂過程')+'</caption><thead><tr><th>'+local('Draws','次數')+'</th><th>'+word('Monte Carlo')+'</th><th>'+local('Benchmark','理論價')+'</th><th>'+local('Abs. gap','絕對價差')+'</th></tr></thead><tbody>'+series.map(row=>'<tr><th scope="row">'+number(row.n,0)+'</th><td>'+usd(row[side])+'</td><td>'+usd(exact[side])+'</td><td>'+usd(Math.abs(row[side]-exact[side]))+'</td></tr>').join('')+'</tbody></table>';
     $('detail').hidden=false;
   }else{
     range=Math.min(p.strike,Math.max(.4*p.strike,Math.abs(p.spot-p.strike)*1.35));
     [lo,hi,tick]=bounds(0,range,5);
-    desc=legend('ink','Gross '+side+' payoff')+legend('dash','Strike '+usd(p.strike,2))+'<span>Stock price at expiry on the horizontal axis. Excludes premium.</span>';
-    chart.setAttribute('aria-label','Gross '+side+' payoff at expiry for strike '+usd(p.strike,2)+'. The payoff increases dollar for dollar '+(side==='put'?'below':'above')+' the strike.');
+    desc=legend('ink',local('Gross '+side+' payoff',word(side)+'到期給付'))+legend('dash',local('Strike ','履約價 ')+usd(p.strike,2))+'<span>'+local('Stock price at expiry on the horizontal axis. Excludes premium.','橫軸為到期股價，給付未扣除權利金。')+'</span>';
+    chart.setAttribute('aria-label',local('Gross '+side+' payoff at expiry for strike '+usd(p.strike,2)+'. The payoff increases dollar for dollar '+(side==='put'?'below':'above')+' the strike.',word(side)+'到期給付。股價每'+(side==='put'?'低於':'高於')+'履約價 '+usd(p.strike,2)+' 一美元，給付增加一美元。'));
   }
   const money=x=>tick<.01?usd(x,5):tick<1?usd(x,2):x>=10000?shortMoney(x):usd(x,Number.isInteger(tick)?0:1);
   const left=money(hi).length*7.6+10, right=w-(mobile?14:22);
@@ -209,8 +239,8 @@ function draw(){
   }
   const ref='stroke-width="1.4" stroke-dasharray="5 4"';
   if(plot==='paths'){
-    const duration=f=>p.years<=2?compact(p.years*f*12)+' mo':compact(p.years*f)+'y';
-    xLabels(4,f=>f===0?'Today':duration(f));
+    const duration=f=>p.years<=2?compact(p.years*f*12)+local(' mo',' 個月'):compact(p.years*f)+local('y',' 年');
+    xLabels(mobile?2:4,f=>f===0?local('Today','今天'):duration(f));
     for(const [j,row] of paths.entries()){
       const tone=j%3===1?'#966d43':'#3f4646';
       svg+=poly(row.map((val,k)=>[X(k/252),Y(val)]),tone,j%6===0?1.2:.95,Math.min(.83,(j%6===0?.78:.43)*Math.sqrt(30/n)));
@@ -218,7 +248,7 @@ function draw(){
     if(p.strike>=lo&&p.strike<=hi) svg+=line(left,Y(p.strike),right,Y(p.strike),gold,ref);
     getTip=f=>{
       const k=Math.round(f*252),vs=paths.map(r=>r[k]);
-      return [k/252,'Step '+k+' of 252','High '+usd(Math.max(...vs),2),'Mean '+usd(vs.reduce((s,x)=>s+x,0)/n,2),'Low '+usd(Math.min(...vs),2)];
+      return [k/252,local('Step '+k+' of 252','第 '+k+' 步 / 252'),local('High ','最高 ')+usd(Math.max(...vs),2),local('Mean ','平均 ')+usd(vs.reduce((s,x)=>s+x,0)/n,2),local('Low ','最低 ')+usd(Math.min(...vs),2)];
     };
   }else if(plot==='convergence'){
     const m=series.length-1;
@@ -228,14 +258,14 @@ function draw(){
     coords.forEach(([x,y])=>svg+=point(x,y,ink));
     getTip=f=>{
       const i=Math.round(f*m),row=series[i];
-      return [i/m,number(row.n,0)+' draws',usd(row[side]),'Gap '+usd(Math.abs(row[side]-exact[side]))];
+      return [i/m,number(row.n,0)+local(' draws',' 次模擬'),usd(row[side]),local('Gap ','價差 ')+usd(Math.abs(row[side]-exact[side]))];
     };
   }else{
     const stock=f=>p.strike+(f*2-1)*range;
     const payoff=f=>Math.max(0,(stock(f)-p.strike)*(side==='put'?-1:1));
     xLabels(mobile?2:4,f=>p.strike<2?usd(stock(f),3):shortMoney(stock(f)));
     svg+=line(X(.5),top,X(.5),bottom,gold,ref)+poly([0,.5,1].map(f=>[X(f),Y(payoff(f))]),ink,2)+point(X(.5),bottom,ink);
-    getTip=f=>[f,'At expiry','Stock '+usd(stock(f),2),'Payoff '+usd(payoff(f),2)];
+    getTip=f=>[f,local('At expiry','到期時'),local('Stock ','股價 ')+usd(stock(f),2),local('Payoff ','給付 ')+usd(payoff(f),2)];
   }
   graph.setAttribute('viewBox','0 0 '+w+' '+h);
   graph.innerHTML=svg;

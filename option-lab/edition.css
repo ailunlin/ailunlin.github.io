@@ -180,3 +180,45 @@ input[type=range]::-webkit-slider-thumb{height:15px;width:15px;margin-top:-6.5px
  #greek-menu{gap:6px}
 }
 
+
+/* Site-wide language control. Keep the portfolio wordmark and both nav rows. */
+#language{min-width:60px;min-height:38px;padding:0 0 0 18px;color:var(--bronze);border:0;position:relative}
+#language::before{content:"";position:absolute;top:10px;bottom:10px;left:0;border-left:1px solid var(--silver)}
+#language:hover{text-decoration:underline;text-underline-offset:4px}
+nav,#language,.ed-nav a{white-space:nowrap}
+:lang(zh) body{font-family:"Helvetica Neue","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.62}
+html:lang(zh) :is(h2,h3,summary){font-family:Georgia,"Songti TC","Noto Serif TC","PMingLiU",serif;letter-spacing:.01em;line-height:1.34;text-wrap:balance}
+html:lang(zh) :is(.eyebrow,.kicker,.context,.folio){letter-spacing:.09em;font-size:12px}
+html:lang(zh) .intro p{letter-spacing:.035em}
+html:lang(zh) .ed-nav a{letter-spacing:.04em}
+html:lang(zh) .two p,html:lang(zh) .notes p{line-height:1.8}
+html:lang(zh) .invoice h3{font-style:normal}
+html:lang(zh) #detail th,html:lang(zh) .prices th{letter-spacing:0}
+html:lang(zh) #plots button{white-space:nowrap}
+html:lang(zh) .leg select{padding-inline:3px}
+@media(max-width:640px){
+  nav{gap:14px}
+  #language{font-size:13px;padding-left:11px;min-width:43px}
+  html:lang(zh) .ed-nav a{font-size:14px;letter-spacing:.01em}
+  html:lang(zh) .spread h2,html:lang(zh) .quiz h2,html:lang(zh) .two h2{font-size:25px}
+  html:lang(zh) #plots{gap:13px}
+  html:lang(zh) #plots button{font-size:13px}
+  html:lang(zh) .bar h2{font-size:26px}
+  html:lang(zh) .prices th:first-child{min-width:32px}
+}
+@media(max-width:450px){
+  nav{gap:10px;font-size:12px}
+  nav .brand{font-size:18px;gap:5px}
+  nav .brand svg{width:23px}
+  nav .icon{display:none}
+  #language{min-width:35px;padding-left:9px;font-size:12px}
+  html:lang(zh) .ed-nav a{font-size:13px}
+}
+@media(max-width:359px){
+  nav .brand svg{display:none}
+  nav{gap:7px}
+  html:lang(zh) .ed-nav a{font-size:12px}
+  html:lang(zh) #plots{gap:8px}
+  html:lang(zh) #plots button{font-size:12px}
+}
+

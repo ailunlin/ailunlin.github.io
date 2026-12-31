@@ -8,13 +8,14 @@
 <meta name="theme-color" content="#f8f7f4">
 <link rel="canonical" href="https://ailunlin.github.io/option-lab/">
 <link rel="stylesheet" href="lab.css">
-<link rel="stylesheet" href="edition.css">
+<link rel="stylesheet" href="edition.css?v=3">
 <script defer src="model.js?v=2"></script>
 <script defer src="finance.js"></script>
 <script defer src="report.js"></script>
-<script defer src="lab.js?v=2"></script>
-<script defer src="cases.js"></script>
-<script defer src="edition.js"></script>
+<script defer src="locale.js?v=3"></script>
+<script defer src="lab.js?v=3"></script>
+<script defer src="cases.js?v=3"></script>
+<script defer src="edition.js?v=3"></script>
 </head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -23,32 +24,32 @@
 <symbol id="download" viewBox="0 0 20 20"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></symbol>
 <symbol id="chevron" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></symbol>
 </defs></svg>
-<header><nav aria-label="Project">
-  <a class="brand" href="../" aria-label="Ellen Lin, portfolio home">
+<header><nav aria-label="Project" data-label-zh="專案導覽">
+  <a class="brand" href="../" aria-label="Ellen Lin, portfolio home" data-label-zh="Ellen Lin 作品集首頁">
     <svg viewBox="0 0 42 28" aria-hidden="true"><g fill="none" stroke-width="1.65" stroke="currentColor">
       <path d="M1 24Q17 24 23 3h17M1 24Q19 24 26 9h14M1 24Q22 24 29 15h11M1 24Q25 24 32 21h8"/>
     </g></svg>Ellen Lin
   </a>
-  <span class="context">Financial modelling</span>
-  <a href="#method">Method</a>
+  <span class="context" data-zh="財務建模">Financial modelling</span>
+  <a href="#method" data-zh="估值方法">Method</a>
   <a href="https://github.com/ailunlin/option-lab">GitHub <svg class="icon"><use href="#out"/></svg></a>
-  <a class="portfolio" href="../#projects">Portfolio <svg class="icon"><use href="#out"/></svg></a>
+  <a class="portfolio" href="../#projects"><span data-zh="作品集">Portfolio</span> <svg class="icon"><use href="#out"/></svg></a>
+  <button id="language" type="button" lang="zh-Hant" aria-label="切換至繁體中文" hidden>繁中</button>
 </nav></header>
 <main>
 
   <div class="intro">
     <div><h1>Option <em>Lab</em></h1>
-      <p id="deck">Explore how financial decisions play out.</p>
+      <p id="deck" data-zh="試算不同決策如何影響成本、報酬與風險。">Explore how financial decisions play out.</p>
     </div>
-    <a class="report-jump" href="#research">Analyst report <svg class="icon"><use href="#download"/></svg></a>
+    <a class="report-jump" href="#research"><span data-zh="估值報告">Analyst report</span> <svg class="icon"><use href="#download"/></svg></a>
   </div>
-  <div class="ed-nav" role="navigation" aria-label="Lab sections">
-    <a href="#explore" aria-current="page">Explore</a><a href="#pricing">Pricing Lab</a><a href="#strategy">Strategy Studio</a><a href="#replay">Market Replay</a><a href="#greeks">Greeks</a><a href="#research">Research</a>
+  <div class="ed-nav" role="navigation" aria-label="Lab sections" data-label-zh="分析工具導覽">
+    <a href="#explore" aria-current="page" data-zh="商業案例">Explore</a><a href="#pricing" data-zh="選擇權估值">Pricing Lab</a><a href="#strategy" data-zh="策略比較">Strategy Studio</a><a href="#replay" data-zh="市場回放">Market Replay</a><a href="#greeks" data-zh="敏感度分析">Greeks</a><a href="#research" data-zh="研究報告">Research</a>
   </div>
-  <section data-page="explore" aria-label="Business case simulator" hidden>
+  <section data-page="explore" aria-label="Business case simulator" data-label-zh="商業決策模擬" hidden>
     <div class="case-top">
-      <div id="orders" class="choices" role="group" aria-label="Business case"></div>
-      <button id="language" type="button">繁中</button>
+      <div id="orders" class="choices" role="group" aria-label="Business case" data-label-zh="商業案例"></div>
     </div>
     <div class="spread">
       <aside class="slip">
@@ -110,58 +111,58 @@
       <div><div id="answers"></div><div id="solution" aria-live="polite"></div><button id="another" class="under" hidden></button></div>
     </div>
   </section>
-  <section data-page="pricing" aria-label="Pricing Lab">
-    <div class="bar"><h2>European options</h2>    <div class="scenarios" role="group" aria-label="Market scenario">
-      <span class="kicker">Market scenario</span>
+  <section data-page="pricing" aria-label="Pricing Lab" data-label-zh="選擇權估值">
+    <div class="bar"><h2 data-zh="歐式選擇權">European options</h2>    <div class="scenarios" role="group" aria-label="Market scenario" data-label-zh="市場情境">
+      <span class="kicker" data-zh="市場情境">Market scenario</span>
       <div class="switch" id="cases">
-        <button aria-pressed="true" data-case="normal">Normal</button>
-        <button aria-pressed="false" data-case="bull">Bull</button>
-        <button aria-pressed="false" data-case="bear">Bear</button>
-        <button aria-pressed="false" data-case="high">High volatility</button>
+        <button aria-pressed="true" data-case="normal" data-zh="基準">Normal</button>
+        <button aria-pressed="false" data-case="bull" data-zh="多頭">Bull</button>
+        <button aria-pressed="false" data-case="bear" data-zh="空頭">Bear</button>
+        <button aria-pressed="false" data-case="high" data-zh="高波動">High volatility</button>
       </div>
     </div>
   </div>
-  <noscript><p class="fallback">The base case and worked examples are shown below. Enable JavaScript to change the inputs or <a href="https://github.com/ailunlin/option-lab#worked-example">read the results on GitHub</a>.</p></noscript>
+  <noscript><p class="fallback" lang="zh-Hant">請啟用 JavaScript 以切換語言及操作模型。下方為英文基準情境。</p><p class="fallback">The base case and worked examples are shown below. Enable JavaScript to change the inputs or <a href="https://github.com/ailunlin/option-lab#worked-example">read the results on GitHub</a>.</p></noscript>
   <div class="workbench">
     <section class="inputs" id="inputs" aria-labelledby="parameters">
-      <div class="line"><h2 id="parameters">Inputs</h2><button id="restore"><svg class="icon"><use href="#reset"/></svg>Reset</button></div>
+      <div class="line"><h2 id="parameters" data-zh="估值參數">Inputs</h2><button id="restore"><svg class="icon"><use href="#reset"/></svg><span data-zh="重設">Reset</span></button></div>
       <div id="controls"></div>
-      <label class="runs" for="runs">Simulations</label>
+      <label class="runs" for="runs" data-zh="模擬次數">Simulations</label>
       <div class="select"><select id="runs"><option value="1000">1,000</option><option value="10000">10,000</option><option selected value="100000">100,000</option><option value="1000000">1,000,000</option></select><svg class="icon"><use href="#chevron"/></svg></div>
       <p id="error" role="alert"></p>
-      <a class="mobile-inputs" href="#valuation">View prices ↑</a>
+      <a class="mobile-inputs" href="#valuation" data-zh="查看估值 ↑">View prices ↑</a>
     </section>
-    <section class="results" id="valuation" aria-label="Option prices and charts">
+    <section class="results" id="valuation" aria-label="Option prices and charts" data-label-zh="選擇權價格與圖表">
       <div class="line">
-        <h2>Valuation <small>USD</small></h2>
-        <button id="export"><svg class="icon"><use href="#download"/></svg>Export CSV</button>
+        <h2><span data-zh="估值結果">Valuation</span> <small>USD</small></h2>
+        <button id="export"><svg class="icon"><use href="#download"/></svg><span data-zh="匯出 CSV">Export CSV</span></button>
       </div>
       <p id="summary"></p>
       <table class="prices">
-        <caption class="sr">Estimated price per unit in US dollars and the absolute difference between models</caption>
-        <thead><tr><th scope="col">Option</th><th scope="col">Black–Scholes</th><th scope="col">Monte Carlo</th><th scope="col">Abs. gap</th></tr></thead>
+        <caption class="sr" data-zh="每單位選擇權的美元估值，以及兩種模型的絕對價差">Estimated price per unit in US dollars and the absolute difference between models</caption>
+        <thead><tr><th scope="col" data-zh="類型">Option</th><th scope="col">Black–Scholes</th><th scope="col" data-zh="蒙地卡羅">Monte Carlo</th><th scope="col" data-zh="絕對價差">Abs. gap</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Call</th><td id="call">$10.4506</td><td id="mc-call">$10.4205</td><td id="gap-call">$0.0300</td></tr>
-          <tr><th scope="row">Put</th><td id="put">$5.5735</td><td id="mc-put">$5.6122</td><td id="gap-put">$0.0387</td></tr>
+          <tr><th scope="row" data-zh="買權">Call</th><td id="call">$10.4506</td><td id="mc-call">$10.4205</td><td id="gap-call">$0.0300</td></tr>
+          <tr><th scope="row" data-zh="賣權">Put</th><td id="put">$5.5735</td><td id="mc-put">$5.6122</td><td id="gap-put">$0.0387</td></tr>
         </tbody>
       </table>
-      <a class="mobile-inputs" href="#inputs">Adjust inputs ↓</a>
+      <a class="mobile-inputs" href="#inputs" data-zh="調整參數 ↓">Adjust inputs ↓</a>
       <p class="sr" id="status" role="status"></p>
       <div class="plot-head">
-        <div id="plots" role="group" aria-label="Chart">
-          <button aria-pressed="true" data-plot="paths">Price paths</button>
-          <button aria-pressed="false" data-plot="convergence">Convergence</button>
-          <button aria-pressed="false" data-plot="payoff">Payoff</button>
+        <div id="plots" role="group" aria-label="Chart" data-label-zh="圖表類型">
+          <button aria-pressed="true" data-plot="paths" data-zh="股價路徑">Price paths</button>
+          <button aria-pressed="false" data-plot="convergence" data-zh="收斂過程">Convergence</button>
+          <button aria-pressed="false" data-plot="payoff" data-zh="到期給付">Payoff</button>
         </div>
-        <div id="path-wrap" class="select"><select aria-label="Displayed price paths" id="count">
-          <option value="10">10 paths</option><option value="20">20 paths</option><option selected value="30">30 paths</option>
-          <option value="40">40 paths</option><option value="50">50 paths</option><option value="60">60 paths</option>
-          <option value="70">70 paths</option><option value="80">80 paths</option><option value="90">90 paths</option><option value="100">100 paths</option>
+        <div id="path-wrap" class="select"><select aria-label="Displayed price paths" data-label-zh="顯示的股價路徑數" id="count">
+          <option value="10" data-zh="10 條路徑">10 paths</option><option value="20" data-zh="20 條路徑">20 paths</option><option selected value="30" data-zh="30 條路徑">30 paths</option>
+          <option value="40" data-zh="40 條路徑">40 paths</option><option value="50" data-zh="50 條路徑">50 paths</option><option value="60" data-zh="60 條路徑">60 paths</option>
+          <option value="70" data-zh="70 條路徑">70 paths</option><option value="80" data-zh="80 條路徑">80 paths</option><option value="90" data-zh="90 條路徑">90 paths</option><option value="100" data-zh="100 條路徑">100 paths</option>
         </select><svg class="icon"><use href="#chevron"/></svg></div>
-        <div id="kind-wrap" class="select" hidden><select aria-label="Option type" id="kind"><option value="call">Call</option><option value="put">Put</option></select><svg class="icon"><use href="#chevron"/></svg></div>
+        <div id="kind-wrap" class="select" hidden><select aria-label="Option type" data-label-zh="選擇權類型" id="kind"><option value="call" data-zh="買權">Call</option><option value="put" data-zh="賣權">Put</option></select><svg class="icon"><use href="#chevron"/></svg></div>
       </div>
       <figure>
-        <div id="chart" role="img" aria-label="Simulated prices" tabindex="0" aria-describedby="plot-note">
+        <div id="chart" role="img" aria-label="Simulated prices" data-label-zh="模擬價格" tabindex="0" aria-describedby="plot-note">
           <svg id="graph" aria-hidden="true"></svg>
           <div id="marker" hidden></div><div id="tip" hidden></div>
         </div>
@@ -172,93 +173,93 @@
   </div>
 
     <section class="two live">
-      <div><div class="eyebrow">Monte Carlo live</div><h2>How close is close enough?</h2><p id="live-copy"></p><p class="fine">Playback shows nested samples on a log scale. The separate price paths above unfold with the clock. Their time axis is independent of sample size.</p></div>
+      <div><div class="eyebrow" data-zh="蒙地卡羅模擬">Monte Carlo live</div><h2 data-zh="模擬價格離理論價有多遠？">How close is close enough?</h2><p id="live-copy"></p><p class="fine" data-zh="下圖以對數刻度呈現逐步累積的樣本。上方的股價路徑則隨時間展開，時間軸與樣本數無關。">Playback shows nested samples on a log scale. The separate price paths above unfold with the clock. Their time axis is independent of sample size.</p></div>
       <div>
-        <div class="line tools"><button class="solid" id="live-play">Play simulation</button><select aria-label="Live option type" id="live-kind"><option value="call">Call</option><option value="put">Put</option></select><select aria-label="Simulation speed" id="live-speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+        <div class="line tools"><button class="solid" id="live-play">Play simulation</button><select aria-label="Live option type" data-label-zh="模擬播放的選擇權類型" id="live-kind"><option value="call" data-zh="買權">Call</option><option value="put" data-zh="賣權">Put</option></select><select aria-label="Simulation speed" data-label-zh="模擬播放速度" id="live-speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
         <div id="live-chart" class="chart"></div>
-        <div class="line"><label for="live-time">Sample size</label><output for="live-time" id="draws"></output></div>
+        <div class="line"><label for="live-time" data-zh="樣本數">Sample size</label><output for="live-time" id="draws"></output></div>
         <input type="range" id="live-time" min="0" max="180" value="0">
       </div>
     </section>
-    <div class="two scenario-note"><div><div class="eyebrow">Reading the results</div><h2>What changed?</h2><button id="pin" class="under">Pin current inputs</button></div><div><p id="changes"></p><p id="diffs"></p><a href="#greeks">Explore the sensitivities →</a></div></div>
+    <div class="two scenario-note"><div><div class="eyebrow" data-zh="結果解讀">Reading the results</div><h2 data-zh="改變參數後，價格差多少？">What changed?</h2><button id="pin" class="under">Pin current inputs</button></div><div><p id="changes"></p><p id="diffs"></p><a href="#greeks" data-zh="查看敏感度分析 →">Explore the sensitivities →</a></div></div>
   </section>
-  <section data-page="strategy" aria-label="Strategy Studio" hidden>
-    <div class="bar"><h2>Strategy Studio</h2><span class="fine">USD per unit · At expiry</span></div>
+  <section data-page="strategy" aria-label="Strategy Studio" data-label-zh="策略比較" hidden>
+    <div class="bar"><h2 data-zh="策略比較">Strategy Studio</h2><span class="fine" data-zh="到期損益 · 以美元計">USD per unit · At expiry</span></div>
     <div class="two studio">
       <div>
-        <label for="template">Starting strategy</label><select id="template"></select>
-        <div class="line"><span class="fine">Signed units</span><span class="fine">Instrument &amp; strike ($)</span></div>
+        <label for="template" data-zh="起始策略">Starting strategy</label><select id="template"></select>
+        <div class="line"><span class="fine" data-zh="部位數量">Signed units</span><span class="fine" data-zh="標的與履約價（美元）">Instrument &amp; strike ($)</span></div>
         <div id="legs"></div>
-        <div class="line"><button id="add" class="under">+ Add leg</button><button id="compare" class="under">Pin for comparison</button></div>
-        <p class="fine">Positive units buy, negative units sell. Entry prices come from Pricing Lab, with a separate strike for each option. Excludes interest on cash, fees and margin.</p>
+        <div class="line"><button id="add" class="under" data-zh="＋ 新增部位">+ Add leg</button><button id="compare" class="under">Pin for comparison</button></div>
+        <p class="fine" data-zh="正數代表買進，負數代表賣出。各部位沿用估值頁的市場參數，每筆選擇權可設定不同的履約價。未計現金利息、手續費與保證金。">Positive units buy, negative units sell. Entry prices come from Pricing Lab, with a separate strike for each option. Excludes interest on cash, fees and margin.</p>
         <p id="studio-error" role="alert"></p>
-        <p id="basis"></p><a href="#pricing">Edit market inputs →</a>
+        <p id="basis"></p><a href="#pricing" data-zh="調整市場參數 →">Edit market inputs →</a>
       </div>
       <div>
-        <div class="line"><h3>Profit &amp; loss</h3><button id="unpin" class="under" hidden>Remove comparison</button></div>
+        <div class="line"><h3 data-zh="到期損益">Profit &amp; loss</h3><button id="unpin" class="under" hidden data-zh="移除比較">Remove comparison</button></div>
         <div id="pnl" class="chart tall"></div>
-        <div class="line"><label for="terminal">Stock at expiry</label><output for="terminal" id="terminal-value"></output></div><input id="terminal" type="range" min="0" max="2000" value="1000">
+        <div class="line"><label for="terminal" data-zh="到期股價">Stock at expiry</label><output for="terminal" id="terminal-value"></output></div><input id="terminal" type="range" min="0" max="2000" value="1000">
         <div id="compare-table" aria-live="polite"></div>
         <p id="pinned-legs" class="fine"></p>
       </div>
     </div>
   </section>
-  <section data-page="replay" aria-label="Market Replay" hidden>
-    <div class="bar"><h2>Market Replay</h2><select id="event" aria-label="Market event"></select></div>
+  <section data-page="replay" aria-label="Market Replay" data-label-zh="市場回放" hidden>
+    <div class="bar"><h2 data-zh="市場回放">Market Replay</h2><select id="event" aria-label="Market event" data-label-zh="市場事件"></select></div>
     <div class="two">
       <div><div class="eyebrow" id="when"></div><h2 id="headline"></h2><p id="story"></p><p id="historical" class="fine"></p>
-      <div class="line tools"><button class="solid" id="rp-play">Play</button><button id="prev" aria-label="Previous event date">←</button><button id="next" aria-label="Next event date">→</button><select id="rp-speed" aria-label="Replay speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
-      <input id="rp-time" type="range" min="0" max="4" aria-label="Event date">
-      <p class="fine">One step per event. Equity prices, volatility and valuations are hypothetical. The model uses a $100 strike and rolls time forward from a one-year expiry.</p></div>
-      <div><div class="line"><h3>Model path</h3><select id="track" aria-label="Replay chart"><option value="call">Call &amp; put</option><option value="spot">Stock</option><option value="vol">Volatility</option></select></div>
+      <div class="line tools"><button class="solid" id="rp-play">Play</button><button id="prev" aria-label="Previous event date" data-label-zh="上一個事件日期">←</button><button id="next" aria-label="Next event date" data-label-zh="下一個事件日期">→</button><select id="rp-speed" aria-label="Replay speed" data-label-zh="回放速度"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+      <input id="rp-time" type="range" min="0" max="4" aria-label="Event date" data-label-zh="事件日期">
+      <p class="fine" data-zh="每一步對應一個事件。股價、波動率與估值均為模擬數據。履約價固定為 100 美元，初始期限為一年，剩餘天數隨事件推進而減少。">One step per event. Equity prices, volatility and valuations are hypothetical. The model uses a $100 strike and rolls time forward from a one-year expiry.</p></div>
+      <div><div class="line"><h3 data-zh="模擬走勢">Model path</h3><select id="track" aria-label="Replay chart" data-label-zh="回放指標"><option value="call" data-zh="買權與賣權">Call &amp; put</option><option value="spot" data-zh="股價">Stock</option><option value="vol" data-zh="波動率">Volatility</option></select></div>
       <div class="chart" id="history"></div><table id="tape"></table></div>
     </div>
   </section>
-  <section data-page="greeks" aria-label="Greeks Playground" hidden>
-    <div class="bar"><h2>Greeks Playground</h2><select id="g-kind" aria-label="Greek option type"><option value="call">Call</option><option value="put">Put</option></select></div>
-    <div id="greek-menu" class="choices" role="group" aria-label="Sensitivity"></div>
+  <section data-page="greeks" aria-label="Greeks Playground" data-label-zh="選擇權敏感度分析" hidden>
+    <div class="bar"><h2 data-zh="選擇權敏感度分析">Greeks Playground</h2><select id="g-kind" aria-label="Greek option type" data-label-zh="敏感度分析的選擇權類型"><option value="call" data-zh="買權">Call</option><option value="put" data-zh="賣權">Put</option></select></div>
+    <div id="greek-menu" class="choices" role="group" aria-label="Sensitivity" data-label-zh="敏感度指標"></div>
     <div class="two">
-      <div><div id="g-unit" class="eyebrow"></div><h2 id="g-title"></h2><p id="g-read" aria-live="polite"></p><div class="line"><label for="shock" id="driver"></label><output id="magnitude" for="shock"></output></div><input type="range" id="shock" min="0" max="200" value="100"><button class="under" id="zero">Reset change</button>
-      <p class="fine" id="g-base"></p><a href="#pricing">Set starting inputs →</a></div>
+      <div><div id="g-unit" class="eyebrow"></div><h2 id="g-title"></h2><p id="g-read" aria-live="polite"></p><div class="line"><label for="shock" id="driver"></label><output id="magnitude" for="shock"></output></div><input type="range" id="shock" min="0" max="200" value="100"><button class="under" id="zero" data-zh="重設變動">Reset change</button>
+      <p class="fine" id="g-base"></p><a href="#pricing" data-zh="設定起始參數 →">Set starting inputs →</a></div>
       <div><h3 id="g-caption"></h3><div class="chart tall" id="g-chart"></div><table id="sensitivity"></table></div>
     </div>
   </section>
-  <section data-page="research" aria-label="Research" hidden>
-    <div class="bar"><h2>Research</h2><a href="#pricing">Edit pricing inputs →</a></div>
+  <section data-page="research" aria-label="Research" data-label-zh="研究報告" hidden>
+    <div class="bar"><h2 data-zh="研究報告">Research</h2><a href="#pricing" data-zh="調整估值參數 →">Edit pricing inputs →</a></div>
     <div class="two">
-      <div class="report-panel"><div class="eyebrow">Analyst report &nbsp; / &nbsp; 01</div><h2>European option valuation</h2><p id="synopsis"></p>
-      <button id="pdf" class="solid" disabled>Download PDF ↓</button>
+      <div class="report-panel"><div class="eyebrow" data-zh="估值報告　/　01">Analyst report &nbsp; / &nbsp; 01</div><h2 data-zh="歐式選擇權估值">European option valuation</h2><p id="synopsis"></p>
+      <button id="pdf" class="solid" disabled data-zh="下載 PDF ↓">Download PDF ↓</button>
       <p class="fine" id="pdf-msg" role="status"></p></div>
-      <div><h3>Current assumptions</h3><p id="r-inputs"></p><div id="r-prices"></div><p class="fine">The PDF records this pricing run, five sensitivities, modelling assumptions and limitations. Cases, replay and strategy positions are independent of this report.</p></div>
+      <div><h3 data-zh="本次估值假設">Current assumptions</h3><p id="r-inputs"></p><div id="r-prices"></div><p class="fine" data-zh="報告收錄本次估值、五項敏感度指標、模型假設及限制。商業案例、市場回放與策略部位另行計算，不列入報告。">The PDF records this pricing run, five sensitivities, modelling assumptions and limitations. Cases, replay and strategy positions are independent of this report.</p></div>
     </div>
       <section class="reading" aria-labelledby="finding">
-    <h2 id="finding">Worked example · What changes with volatility?</h2>
-    <p>With the stock and strike both at $100, increasing volatility from 20% to 50% raises the one-year Black–Scholes call from <strong>$10.45 to $21.79</strong>. A call benefits from a larger upside, while its payoff below the strike stays at zero.</p>
-    <p>With the same 100,000 draws, the simulated put misses its benchmark by about <strong>$0.04</strong> in the normal case and <strong>$0.11</strong> at high volatility. A single run shows the size of the gap. Repeated samples would be needed to estimate precision.</p>
+    <h2 id="finding" data-zh="實例分析 · 波動率如何影響價格？">Worked example · What changes with volatility?</h2>
+    <p><span data-zh="當股價與履約價同為 100 美元，波動率從 20% 升至 50% 時，依 Black–Scholes 模型計算的一年期買權價格會從 ">With the stock and strike both at $100, increasing volatility from 20% to 50% raises the one-year Black–Scholes call from </span><strong data-zh="10.45 美元升至 21.79 美元">$10.45 to $21.79</strong><span data-zh="。股價上漲時，買權有機會取得更高給付。若到期股價低於履約價，給付仍為零。">. A call benefits from a larger upside, while its payoff below the strike stays at zero.</span></p>
+    <p><span data-zh="同樣模擬 10 萬次，基準情境下的賣權估值與理論價相差約 ">With the same 100,000 draws, the simulated put misses its benchmark by about </span><strong>$0.04</strong><span data-zh="，高波動情境下則相差約 "> in the normal case and </span><strong>$0.11</strong><span data-zh="。單次模擬只能觀察這組樣本的價差，必須重複抽樣才能評估精確度。"> at high volatility. A single run shows the size of the gap. Repeated samples would be needed to estimate precision.</span></p>
   </section>
 
   </section>
   <details id="method">
-    <summary>Method &amp; assumptions</summary>
+    <summary data-zh="估值方法與假設">Method &amp; assumptions</summary>
     <div class="notes">
-      <div><h3>Pricing</h3><p>The Black–Scholes formula and the simulation assume European exercise, no dividends, a constant interest rate and constant volatility. Rates are annual and continuously compounded. Each price is for one unit of the underlying.</p>
-      <p>Monte Carlo averages discounted payoffs at expiry. The gap is the absolute difference from Black–Scholes, computed before rounding. These examples use hypothetical inputs.</p></div>
-      <div><h3>Reproducibility</h3><p>Both editions use seed 42. The browser reproduces the Python project’s NumPy PCG64 normal draws locally. Each larger sample includes the previous draws. A larger sample can still produce a larger gap on an individual run.</p>
-      <p>Each preset loads the original one-year example with a $100 strike and 5% rate. Change the inputs to test your own assumptions. The simulation count sets the valuation sample. The path count only changes the illustration. Live playback reveals the same sample in stages. The clock controls the display, not the computation time.</p></div>
+      <div><h3 data-zh="定價方式">Pricing</h3><p data-zh="Black–Scholes 公式與模擬均假設選擇權僅能在到期日履約，標的不配息，利率與波動率固定。年利率採連續複利，價格以一單位標的計算。">The Black–Scholes formula and the simulation assume European exercise, no dividends, a constant interest rate and constant volatility. Rates are annual and continuously compounded. Each price is for one unit of the underlying.</p>
+      <p data-zh="蒙地卡羅法將到期給付折現後取平均。絕對價差以未四捨五入的模擬價格和 Black–Scholes 理論價計算。範例參數均為假設值。">Monte Carlo averages discounted payoffs at expiry. The gap is the absolute difference from Black–Scholes, computed before rounding. These examples use hypothetical inputs.</p></div>
+      <div><h3 data-zh="如何重現結果">Reproducibility</h3><p data-zh="兩個版本的亂數種子均為 42。瀏覽器在本機重現 Python 版以 NumPy PCG64 產生的常態亂數。擴大樣本時會保留先前抽樣，因此在個別步驟中，價差仍可能暫時變大。">Both editions use seed 42. The browser reproduces the Python project’s NumPy PCG64 normal draws locally. Each larger sample includes the previous draws. A larger sample can still produce a larger gap on an individual run.</p>
+      <p data-zh="預設情境的期限為一年，履約價為 100 美元，利率為 5%。你可以自行調整參數。模擬次數決定估值樣本大小，路徑數只影響圖表。播放功能分段呈現同一組樣本，播放速度不影響計算時間。">Each preset loads the original one-year example with a $100 strike and 5% rate. Change the inputs to test your own assumptions. The simulation count sets the valuation sample. The path count only changes the illustration. Live playback reveals the same sample in stages. The clock controls the display, not the computation time.</p></div>
     </div>
   </details>
   <details>
-    <summary>Project &amp; original Python app</summary>
+    <summary data-zh="專案說明與 Python 原版">Project &amp; original Python app</summary>
     <div class="notes">
-      <div><h3>Project work</h3><p>I defined the requirements and tested this AI-assisted project across four market scenarios, checking call and put prices and how simulation results converge. This interactive edition runs in your browser.</p><a href="https://github.com/ailunlin/option-lab#worked-example">Review the Python results ↗</a></div>
-      <div><h3>Python &amp; Streamlit</h3><p>The original app includes the Python performance test and optional owner-only AI commentary. Streamlit may need time to wake up. All public charts and calculations above work independently.</p>
-      <a href="https://option-lab-j4cheu6wq7houb3oubmmfx.streamlit.app/">Open the original app ↗</a></div>
+      <div><h3 data-zh="我的工作">Project work</h3><p data-zh="我負責規劃功能需求，並在四種市場情境下測試買權與賣權的估值及模擬收斂情形。專案開發有 AI 協助，互動版可直接在瀏覽器中使用。">I defined the requirements and tested this AI-assisted project across four market scenarios, checking call and put prices and how simulation results converge. This interactive edition runs in your browser.</p><a href="https://github.com/ailunlin/option-lab#worked-example" data-zh="查看 Python 估值結果 ↗">Review the Python results ↗</a></div>
+      <div><h3>Python &amp; Streamlit</h3><p data-zh="原版提供 Python 效能測試，以及僅限擁有者使用的 AI 解讀功能。Streamlit 從休眠狀態啟動時可能需要等待。本頁的圖表與運算皆可獨立使用。">The original app includes the Python performance test and optional owner-only AI commentary. Streamlit may need time to wake up. All public charts and calculations above work independently.</p>
+      <a href="https://option-lab-j4cheu6wq7houb3oubmmfx.streamlit.app/" data-zh="開啟 Python 原版 ↗">Open the original app ↗</a></div>
     </div>
   </details>
-  <details><summary>Sources &amp; scope</summary>
-    <div class="notes"><div><h3>Case studies</h3><p>Fictional business decisions for education. Quotes are illustrative. Settlement totals omit fees, funding, tax and counterparty risk. Cases use fixed premiums, separate from the equity model.</p><a href="https://www.trade.gov/foreign-exchange-risk">International Trade Administration · FX risk ↗</a></div>
-    <div><h3>Models and events</h3><p>Historical policy levels come from the <a href="https://www.federalreserve.gov/monetarypolicy/openmarket.htm">Federal Reserve</a>. Replay prices and volatilities are illustrative. For background see the Options Industry Council on <a href="https://www.optionseducation.org/advancedconcepts/understanding-options-greeks">Greeks</a>, <a href="https://www.optionseducation.org/strategies/all-strategies/long-straddle">straddles</a> and <a href="https://www.optionseducation.org/strategies/all-strategies/bull-call-spread-debit-call-spread">call spreads</a>.</p></div></div>
+  <details><summary data-zh="資料來源與適用範圍">Sources &amp; scope</summary>
+    <div class="notes"><div><h3 data-zh="商業案例">Case studies</h3><p data-zh="案例與報價皆為教學情境。結算時未計手續費、資金成本、稅負及交易對手風險。案例採固定權利金，與股票選擇權模型分開計算。">Fictional business decisions for education. Quotes are illustrative. Settlement totals omit fees, funding, tax and counterparty risk. Cases use fixed premiums, separate from the equity model.</p><a href="https://www.trade.gov/foreign-exchange-risk" data-zh="美國國際貿易署 · 外匯風險 ↗">International Trade Administration · FX risk ↗</a></div>
+    <div><h3 data-zh="模型與市場事件">Models and events</h3><p><span data-zh="歷史政策利率取自">Historical policy levels come from the </span><a href="https://www.federalreserve.gov/monetarypolicy/openmarket.htm" data-zh="美國聯邦準備理事會">Federal Reserve</a><span data-zh="。回放中的股價與波動率為假設值。策略原理可參考美國選擇權產業協會的">. Replay prices and volatilities are illustrative. For background see the Options Industry Council on </span><a href="https://www.optionseducation.org/advancedconcepts/understanding-options-greeks" data-zh="敏感度分析">Greeks</a><span data-zh="、">, </span><a href="https://www.optionseducation.org/strategies/all-strategies/long-straddle" data-zh="跨式策略">straddles</a><span data-zh="及"> and </span><a href="https://www.optionseducation.org/strategies/all-strategies/bull-call-spread-debit-call-spread" data-zh="買權價差策略">call spreads</a><span data-zh="。">.</span></p></div></div>
   </details>
 </main>
-<footer><a href="../#projects">← Ellen Lin’s portfolio</a><a href="https://github.com/ailunlin/ailunlin.github.io/tree/main/option-lab">Browser source ↗</a></footer>
+<footer><a href="../#projects" data-zh="← 返回 Ellen Lin 的作品集">← Ellen Lin’s portfolio</a><a href="https://github.com/ailunlin/ailunlin.github.io/tree/main/option-lab" data-zh="網頁版原始碼 ↗">Browser source ↗</a></footer>
 </body></html>

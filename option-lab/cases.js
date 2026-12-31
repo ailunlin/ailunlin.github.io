@@ -5,7 +5,7 @@
     {
       name:['The Milan Order','米蘭採購單'],paper:['Purchase order','採購單'],route:['Milan to Taipei','米蘭至台北'],
       lot:['Leather bags · 200 × €500','皮件包款 · 200 件 × €500'],sum:'€100,000',due:['Payment due in 90 days','90 天後付款'],
-      start:['Today · Buying season','今日 · 採購決策'],end:['Day 90 · Settlement','90 天後 · 付款日'],
+      start:['Today · Buying season','今天 · 採購決策'],end:['Day 90 · Settlement','90 天後 · 付款日'],
       title:['Can you keep the Milan order on budget?','米蘭這批訂單，能守住預算嗎？'],
       lead:['You manage a Taipei boutique. You have NT$3.6 million to pay your supplier. How will you buy the euros?','你負責台北一家精品店的採購，付款預算是新台幣 360 萬元。你會怎麼買這筆歐元？'],
       choices:[
@@ -82,12 +82,12 @@
     [['Volatility rises. Which price goes up?','波動率上升，哪個選擇權會漲價？'],['Annual volatility moves from 20% to 50%. Spot and strike are $100, with one year left and a 5% rate.','年波動率從 20% 變成 50%。股價和履約價均為 100 美元，期限一年，利率 5%。'],[['Call only','只有買權'],['Put only','只有賣權'],['Both','兩者皆是']],2,['In this model the call rises from $10.45 to $21.79 and the put from $5.57 to $16.92. Both have positive vega.','模型中買權由 10.45 升至 21.79 美元，賣權由 5.57 升至 16.92 美元。兩者的 Vega 皆為正。']],
     [['Does a larger sample always get closer?','增加模擬次數，誤差一定會縮小嗎？'],['You increase a Monte Carlo run from 10,000 to 100,000 draws.','將蒙地卡羅模擬次數從 1 萬次增加至 10 萬次。'],[['Always','一定會'],['Not every time','不一定'],['Never','一定不會']],1,['More draws reduce typical sampling error, but the gap can widen on a single run. Try the playback in Pricing Lab.','增加抽樣次數可降低典型抽樣誤差，但單次結果的差距仍可能擴大。可以到 Pricing Lab 觀察播放過程。']]
   ];
-  let lang=0,idx=0,choice=null,quiz=0,answer=null;
-  const t=pair=>pair[lang];
+  let idx=0,choice=null,quiz=0,answer=null;
+  const t=pair=>pair[Number(isZH)];
   const set=(id,v)=>$(id).textContent=v;
   const title=(id,pair)=>set(id,t(pair));
   const cash=v=>(idx===0?'NT$':'$')+number(Math.abs(v),0);
-  const label=(v,pair)=>lang?t(pair)+cash(v):cash(v)+' '+t(pair);
+  const label=(v,pair)=>isZH?t(pair)+cash(v):cash(v)+' '+t(pair);
   function settle(){
     const c=cases[idx],value=+$('settle').value,cost=Finance.settlement(idx,value);
     setThumb($('settle'),value);
@@ -114,8 +114,6 @@
   function render(){
     const c=cases[idx];
     const resolved=choice!==null;
-    $('brief').closest('section').lang=lang?'zh-Hant':'en';
-    set('language',lang?'English':'繁中');
     $('orders').innerHTML=cases.map((x,i)=>'<button data-at="'+i+'" aria-pressed="'+(i===idx)+'">'+t(x.name)+'</button>').join('');
     title('paper-kind',c.paper);set('issue','№ 00'+(idx+1));
     $('bag').hidden=!!idx;
@@ -143,7 +141,7 @@
   }
   function challenge(){
     const [prompt,facts,options,correct,explanation]=prompts[quiz];
-    set('quiz-index',t(['Predict before you calculate','先猜，再驗證'])+'   /   0'+(quiz+1)+' of 03');
+    set('quiz-index',t(['Predict before you calculate','先猜，再驗證'])+'   /   0'+(quiz+1)+local(' of 03',' / 03'));
     title('quiz-prompt',prompt);title('facts',facts);
     $('answers').innerHTML=options.map((x,i)=>'<button data-ans="'+i+'" aria-pressed="'+(i===answer)+'">'+t(x)+'</button>').join('');
     $('another').hidden=answer===null;
@@ -155,7 +153,7 @@
     start(+e.target.dataset.at);
     $('orders').children[idx].focus({preventScroll:true});
   };
-  $('language').onclick=()=>{lang=1-lang;render();challenge()};
+  window.addEventListener('locale-change',()=>{render();challenge()});
   $('offers').onclick=e=>{
     const b=e.target.closest('button');
     if(!b)return;
